@@ -1,6 +1,7 @@
 Thumbs.db
 
 .editorconfig
+.kotlin
 # OSX files
 .DS_Store
 

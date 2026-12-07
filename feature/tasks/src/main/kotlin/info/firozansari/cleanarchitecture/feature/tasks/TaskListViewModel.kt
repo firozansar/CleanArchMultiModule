@@ -12,6 +12,7 @@ import info.firozansari.cleanarchitecture.core.domain.usecase.SaveTaskUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.TaskFilter
 import info.firozansari.cleanarchitecture.core.domain.usecase.UpdateTaskStatusUseCase
 import info.firozansari.cleanarchitecture.core.model.Task
+import info.firozansari.cleanarchitecture.core.model.TaskPriority
 import info.firozansari.cleanarchitecture.core.model.TaskStatus
 import info.firozansari.cleanarchitecture.core.mvi.MviViewModel
 import javax.inject.Inject
@@ -45,43 +46,51 @@ class TaskListViewModel @Inject constructor(
 
     override fun onIntent(intent: TaskListContract.Intent) {
         when (intent) {
-            is TaskListContract.Intent.SearchQueryChanged -> {
-                updateState { copy(query = intent.query) }
-                filterFlow.update { it.copy(query = intent.query) }
-            }
-
-            is TaskListContract.Intent.StatusFilterSelected -> {
-                val nextStatus = if (currentState.selectedStatus == intent.status) null else intent.status
-                updateState { copy(selectedStatus = nextStatus) }
-                filterFlow.update { it.copy(status = nextStatus) }
-            }
-
-            is TaskListContract.Intent.PriorityFilterSelected -> {
-                val nextPriority = if (currentState.selectedPriority == intent.priority) null else intent.priority
-                updateState { copy(selectedPriority = nextPriority) }
-                filterFlow.update { it.copy(priority = nextPriority) }
-            }
-
+            is TaskListContract.Intent.SearchQueryChanged -> updateSearchQuery(intent.query)
+            is TaskListContract.Intent.StatusFilterSelected -> toggleStatusFilter(intent.status)
+            is TaskListContract.Intent.PriorityFilterSelected -> togglePriorityFilter(intent.priority)
             is TaskListContract.Intent.CycleTaskStatus -> cycleStatus(intent.taskId, intent.currentStatus)
             is TaskListContract.Intent.DeleteTask -> removeTask(intent.task)
             is TaskListContract.Intent.UndoDeleteTask -> restoreTask(intent.task)
             is TaskListContract.Intent.AssigneeClicked -> emitEffect(
                 TaskListContract.Effect.NavigateToUserDetail(intent.userId),
             )
+            else -> handleEditorIntent(intent)
+        }
+    }
 
+    private fun handleEditorIntent(intent: TaskListContract.Intent) {
+        when (intent) {
             TaskListContract.Intent.OpenCreateTaskDialog -> updateState { copy(editor = TaskEditorState()) }
             is TaskListContract.Intent.OpenEditTaskDialog -> openEditDialog(intent.task)
             TaskListContract.Intent.DismissTaskDialog -> updateState { copy(editor = null) }
             is TaskListContract.Intent.EditorTitleChanged -> updateEditor {
                 copy(title = intent.value, validationError = null)
             }
-
             is TaskListContract.Intent.EditorDescriptionChanged -> updateEditor { copy(description = intent.value) }
             is TaskListContract.Intent.EditorStatusChanged -> updateEditor { copy(status = intent.status) }
             is TaskListContract.Intent.EditorPriorityChanged -> updateEditor { copy(priority = intent.priority) }
             is TaskListContract.Intent.EditorAssigneeChanged -> updateEditor { copy(assigneeId = intent.assigneeId) }
             TaskListContract.Intent.SaveTask -> persistTask()
+            else -> Unit
         }
+    }
+
+    private fun updateSearchQuery(query: String) {
+        updateState { copy(query = query) }
+        filterFlow.update { it.copy(query = query) }
+    }
+
+    private fun toggleStatusFilter(status: TaskStatus?) {
+        val nextStatus = if (currentState.selectedStatus == status) null else status
+        updateState { copy(selectedStatus = nextStatus) }
+        filterFlow.update { it.copy(status = nextStatus) }
+    }
+
+    private fun togglePriorityFilter(priority: TaskPriority?) {
+        val nextPriority = if (currentState.selectedPriority == priority) null else priority
+        updateState { copy(selectedPriority = nextPriority) }
+        filterFlow.update { it.copy(priority = nextPriority) }
     }
 
     private fun observeTaskStream() {
