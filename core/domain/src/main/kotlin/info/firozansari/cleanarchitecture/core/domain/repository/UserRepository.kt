@@ -18,10 +18,7 @@ interface UserRepository {
     suspend fun upsertUser(user: User): AppResult<Long>
 
     /** Updates the favorite flag for the user identified by [userId]. */
-    suspend fun setFavorite(
-        userId: Long,
-        isFavorite: Boolean,
-    ): AppResult<Unit>
+    suspend fun setFavorite(userId: Long, isFavorite: Boolean): AppResult<Unit>
 
     /** Deletes the user identified by [userId]. Assigned tasks remain unassigned. */
     suspend fun deleteUser(userId: Long): AppResult<Unit>

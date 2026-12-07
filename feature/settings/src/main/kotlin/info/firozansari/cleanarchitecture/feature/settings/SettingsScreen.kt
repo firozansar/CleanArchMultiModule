@@ -43,9 +43,7 @@ import info.firozansari.cleanarchitecture.core.model.ThemeMode
  * Stateful route composable connecting [SettingsViewModel] to [SettingsScreen].
  */
 @Composable
-fun SettingsRouteScreen(
-    viewModel: SettingsViewModel = hiltViewModel(),
-) {
+fun SettingsRouteScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -141,10 +139,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun AppearanceSection(
-    selectedMode: ThemeMode,
-    onSelectMode: (ThemeMode) -> Unit,
-) {
+private fun AppearanceSection(selectedMode: ThemeMode, onSelectMode: (ThemeMode) -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -180,10 +175,7 @@ private fun AppearanceSection(
 }
 
 @Composable
-private fun LayoutDensitySection(
-    compactEnabled: Boolean,
-    onToggleCompact: (Boolean) -> Unit,
-) {
+private fun LayoutDensitySection(compactEnabled: Boolean, onToggleCompact: (Boolean) -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -216,10 +208,7 @@ private fun LayoutDensitySection(
 }
 
 @Composable
-private fun WorkspaceDataSection(
-    isResetting: Boolean,
-    onRequestReset: () -> Unit,
-) {
+private fun WorkspaceDataSection(isResetting: Boolean, onRequestReset: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),

@@ -284,10 +284,7 @@ private fun CompletionProgressCard(summary: DashboardSummary) {
 }
 
 @Composable
-private fun FocusTaskCard(
-    item: TaskWithAssignee,
-    onCycleStatus: () -> Unit,
-) {
+private fun FocusTaskCard(item: TaskWithAssignee, onCycleStatus: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
@@ -335,10 +332,7 @@ private fun FocusTaskCard(
 }
 
 @Composable
-private fun FavoriteUserChipCard(
-    user: User,
-    onClick: () -> Unit,
-) {
+private fun FavoriteUserChipCard(user: User, onClick: () -> Unit) {
     Card(
         modifier = Modifier
             .width(160.dp)

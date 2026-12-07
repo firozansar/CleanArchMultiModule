@@ -11,27 +11,16 @@ sealed interface AppError {
     val message: String
 
     /** Indicates invalid user input or domain invariant violation. */
-    data class Validation(
-        override val message: String,
-    ) : AppError
+    data class Validation(override val message: String) : AppError
 
     /** Indicates that a requested domain entity does not exist. */
-    data class NotFound(
-        val entity: String,
-        val id: Long,
-    ) : AppError {
+    data class NotFound(val entity: String, val id: Long) : AppError {
         override val message: String = "$entity with id=$id was not found."
     }
 
     /** Indicates a failure reading from or writing to local persistence. */
-    data class Storage(
-        override val message: String,
-        val cause: Throwable? = null,
-    ) : AppError
+    data class Storage(override val message: String, val cause: Throwable? = null) : AppError
 
     /** Catch-all for unexpected runtime failures. */
-    data class Unexpected(
-        override val message: String,
-        val cause: Throwable? = null,
-    ) : AppError
+    data class Unexpected(override val message: String, val cause: Throwable? = null) : AppError
 }

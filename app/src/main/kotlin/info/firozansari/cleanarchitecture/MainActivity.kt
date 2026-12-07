@@ -15,19 +15,17 @@ import info.firozansari.cleanarchitecture.core.designsystem.theme.CleanArchTheme
 import info.firozansari.cleanarchitecture.core.domain.usecase.ObserveUserPreferencesUseCase
 import info.firozansari.cleanarchitecture.core.model.ThemeMode
 import info.firozansari.cleanarchitecture.navigation.CleanArchAppShell
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
 
 /**
  * Activity-scoped ViewModel exposing the user's selected [ThemeMode].
  */
 @HiltViewModel
-class MainActivityViewModel @Inject constructor(
-    observeUserPreferences: ObserveUserPreferencesUseCase,
-) : ViewModel() {
+class MainActivityViewModel @Inject constructor(observeUserPreferences: ObserveUserPreferencesUseCase) : ViewModel() {
     val themeMode: StateFlow<ThemeMode> = observeUserPreferences()
         .map { it.themeMode }
         .stateIn(

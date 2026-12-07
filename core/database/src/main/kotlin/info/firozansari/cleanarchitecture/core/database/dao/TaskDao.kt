@@ -30,11 +30,7 @@ interface TaskDao {
     @Query(
         "UPDATE tasks SET status = :status, updated_at_epoch_millis = :updatedAtEpochMillis WHERE id = :taskId",
     )
-    suspend fun updateStatus(
-        taskId: Long,
-        status: TaskStatus,
-        updatedAtEpochMillis: Long,
-    ): Int
+    suspend fun updateStatus(taskId: Long, status: TaskStatus, updatedAtEpochMillis: Long): Int
 
     @Query("DELETE FROM tasks WHERE id = :taskId")
     suspend fun deleteById(taskId: Long): Int

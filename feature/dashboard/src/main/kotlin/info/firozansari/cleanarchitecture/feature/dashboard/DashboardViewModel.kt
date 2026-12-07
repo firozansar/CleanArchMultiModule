@@ -2,14 +2,16 @@ package info.firozansari.cleanarchitecture.feature.dashboard
 
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import info.firozansari.cleanarchitecture.core.common.onFailure
+import info.firozansari.cleanarchitecture.core.common.onSuccess
 import info.firozansari.cleanarchitecture.core.domain.usecase.ObserveDashboardSummaryUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.UpdateTaskStatusUseCase
 import info.firozansari.cleanarchitecture.core.model.TaskStatus
 import info.firozansari.cleanarchitecture.core.mvi.MviViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * MVI ViewModel powering [DashboardScreen].
@@ -75,10 +77,7 @@ class DashboardViewModel @Inject constructor(
         }
     }
 
-    private fun cycleTaskStatus(
-        taskId: Long,
-        currentStatus: TaskStatus,
-    ) {
+    private fun cycleTaskStatus(taskId: Long, currentStatus: TaskStatus) {
         viewModelScope.launch {
             val nextStatus = currentStatus.next()
             updateTaskStatus(taskId = taskId, newStatus = nextStatus)

@@ -13,9 +13,7 @@ data object UserListRoute
 
 /** Type-safe navigation destination for viewing a specific team member's profile. */
 @Serializable
-data class UserDetailRoute(
-    val userId: Long,
-)
+data class UserDetailRoute(val userId: Long)
 
 /** Navigates to [UserDetailRoute] for [userId]. */
 fun NavController.navigateToUserDetail(userId: Long) {
@@ -23,10 +21,7 @@ fun NavController.navigateToUserDetail(userId: Long) {
 }
 
 /** Registers both Team Directory list and detail screens in the app NavGraph. */
-fun NavGraphBuilder.usersFeatureGraph(
-    onNavigateToUserDetail: (Long) -> Unit,
-    onNavigateBack: () -> Unit,
-) {
+fun NavGraphBuilder.usersFeatureGraph(onNavigateToUserDetail: (Long) -> Unit, onNavigateBack: () -> Unit) {
     composable<UserListRoute> {
         UserListRouteScreen(onNavigateToUserDetail = onNavigateToUserDetail)
     }

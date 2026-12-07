@@ -33,11 +33,7 @@ import info.firozansari.cleanarchitecture.feature.users.navigation.UserListRoute
 import info.firozansari.cleanarchitecture.feature.users.navigation.navigateToUserDetail
 import info.firozansari.cleanarchitecture.feature.users.navigation.usersFeatureGraph
 
-private data class TopLevelDestination(
-    val route: Any,
-    val label: String,
-    val icon: ImageVector,
-)
+private data class TopLevelDestination(val route: Any, val label: String, val icon: ImageVector)
 
 private val TopLevelDestinations = listOf(
     TopLevelDestination(
@@ -66,9 +62,7 @@ private val TopLevelDestinations = listOf(
  * Root application shell combining bottom navigation and the multi-feature [NavHost].
  */
 @Composable
-fun CleanArchAppShell(
-    navController: NavHostController = rememberNavController(),
-) {
+fun CleanArchAppShell(navController: NavHostController = rememberNavController()) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val showBottomBar = TopLevelDestinations.any { destination ->

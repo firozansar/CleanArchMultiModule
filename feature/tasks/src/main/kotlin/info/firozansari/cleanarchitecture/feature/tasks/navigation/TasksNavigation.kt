@@ -10,9 +10,7 @@ import kotlinx.serialization.Serializable
 data object TaskListRoute
 
 /** Registers the Tasks destination inside the application navigation graph. */
-fun NavGraphBuilder.tasksScreen(
-    onNavigateToUserDetail: (Long) -> Unit,
-) {
+fun NavGraphBuilder.tasksScreen(onNavigateToUserDetail: (Long) -> Unit) {
     composable<TaskListRoute> {
         TaskListRouteScreen(onNavigateToUserDetail = onNavigateToUserDetail)
     }

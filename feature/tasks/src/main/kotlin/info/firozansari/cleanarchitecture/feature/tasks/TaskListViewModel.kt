@@ -2,6 +2,8 @@ package info.firozansari.cleanarchitecture.feature.tasks
 
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import info.firozansari.cleanarchitecture.core.common.onFailure
+import info.firozansari.cleanarchitecture.core.common.onSuccess
 import info.firozansari.cleanarchitecture.core.domain.usecase.DeleteTaskUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.ObserveTasksUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.ObserveUserPreferencesUseCase
@@ -12,12 +14,12 @@ import info.firozansari.cleanarchitecture.core.domain.usecase.UpdateTaskStatusUs
 import info.firozansari.cleanarchitecture.core.model.Task
 import info.firozansari.cleanarchitecture.core.model.TaskStatus
 import info.firozansari.cleanarchitecture.core.mvi.MviViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * MVI ViewModel managing task filtering, CRUD operations, status transitions, and undo deletion.
@@ -142,10 +144,7 @@ class TaskListViewModel @Inject constructor(
         updateState { copy(editor = editor?.transform()) }
     }
 
-    private fun cycleStatus(
-        taskId: Long,
-        currentStatus: TaskStatus,
-    ) {
+    private fun cycleStatus(taskId: Long, currentStatus: TaskStatus) {
         viewModelScope.launch {
             val nextStatus = currentStatus.next()
             updateTaskStatus(taskId = taskId, newStatus = nextStatus)

@@ -3,9 +3,7 @@ package info.firozansari.cleanarchitecture.core.model
 /**
  * Lifecycle status of a workspace [Task].
  */
-enum class TaskStatus(
-    val displayName: String,
-) {
+enum class TaskStatus(val displayName: String) {
     TODO("To Do"),
     IN_PROGRESS("In Progress"),
     DONE("Done"),
@@ -22,10 +20,7 @@ enum class TaskStatus(
 /**
  * Relative urgency level of a workspace [Task].
  */
-enum class TaskPriority(
-    val displayName: String,
-    val sortWeight: Int,
-) {
+enum class TaskPriority(val displayName: String, val sortWeight: Int) {
     HIGH("High", sortWeight = 3),
     MEDIUM("Medium", sortWeight = 2),
     LOW("Low", sortWeight = 1),
@@ -48,15 +43,9 @@ data class Task(
 /**
  * Aggregated read model pairing a [Task] with its optional assigned [User].
  */
-data class TaskWithAssignee(
-    val task: Task,
-    val assignee: User?,
-)
+data class TaskWithAssignee(val task: Task, val assignee: User?)
 
 /**
  * Aggregated read model pairing a [User] with all [Task]s assigned to them.
  */
-data class UserDetail(
-    val user: User,
-    val assignedTasks: List<Task>,
-)
+data class UserDetail(val user: User, val assignedTasks: List<Task>)

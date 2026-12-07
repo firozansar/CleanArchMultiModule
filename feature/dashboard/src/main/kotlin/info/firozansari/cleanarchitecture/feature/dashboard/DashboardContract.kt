@@ -19,14 +19,9 @@ object DashboardContract {
 
     /** User interactions dispatched from [DashboardScreen]. */
     sealed interface Intent : UiIntent {
-        data class CycleTaskStatus(
-            val taskId: Long,
-            val currentStatus: TaskStatus,
-        ) : Intent
+        data class CycleTaskStatus(val taskId: Long, val currentStatus: TaskStatus) : Intent
 
-        data class UserClicked(
-            val userId: Long,
-        ) : Intent
+        data class UserClicked(val userId: Long) : Intent
 
         data object ViewAllTasksClicked : Intent
 
@@ -41,12 +36,8 @@ object DashboardContract {
 
         data object NavigateToUsers : Effect
 
-        data class NavigateToUserDetail(
-            val userId: Long,
-        ) : Effect
+        data class NavigateToUserDetail(val userId: Long) : Effect
 
-        data class ShowMessage(
-            val message: String,
-        ) : Effect
+        data class ShowMessage(val message: String) : Effect
     }
 }

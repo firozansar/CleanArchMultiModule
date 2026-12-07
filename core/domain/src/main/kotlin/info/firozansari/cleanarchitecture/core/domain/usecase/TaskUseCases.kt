@@ -9,9 +9,9 @@ import info.firozansari.cleanarchitecture.core.model.Task
 import info.firozansari.cleanarchitecture.core.model.TaskPriority
 import info.firozansari.cleanarchitecture.core.model.TaskStatus
 import info.firozansari.cleanarchitecture.core.model.TaskWithAssignee
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import javax.inject.Inject
 
 /**
  * Filter criteria applied by [ObserveTasksUseCase].
@@ -100,10 +100,7 @@ class UpdateTaskStatusUseCase @Inject constructor(
     private val taskRepository: TaskRepository,
     private val timeProvider: TimeProvider,
 ) {
-    suspend operator fun invoke(
-        taskId: Long,
-        newStatus: TaskStatus,
-    ): AppResult<Unit> = taskRepository.updateTaskStatus(
+    suspend operator fun invoke(taskId: Long, newStatus: TaskStatus): AppResult<Unit> = taskRepository.updateTaskStatus(
         taskId = taskId,
         status = newStatus,
         updatedAtEpochMillis = timeProvider.nowEpochMillis(),
@@ -113,8 +110,6 @@ class UpdateTaskStatusUseCase @Inject constructor(
 /**
  * Deletes a task by [taskId].
  */
-class DeleteTaskUseCase @Inject constructor(
-    private val taskRepository: TaskRepository,
-) {
+class DeleteTaskUseCase @Inject constructor(private val taskRepository: TaskRepository) {
     suspend operator fun invoke(taskId: Long): AppResult<Unit> = taskRepository.deleteTask(taskId)
 }

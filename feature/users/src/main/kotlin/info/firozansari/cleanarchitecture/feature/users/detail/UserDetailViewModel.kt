@@ -4,6 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
+import info.firozansari.cleanarchitecture.core.common.onFailure
+import info.firozansari.cleanarchitecture.core.common.onSuccess
 import info.firozansari.cleanarchitecture.core.domain.usecase.DeleteUserUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.ObserveUserDetailUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.ToggleUserFavoriteUseCase
@@ -11,8 +13,8 @@ import info.firozansari.cleanarchitecture.core.domain.usecase.UpdateTaskStatusUs
 import info.firozansari.cleanarchitecture.core.model.TaskStatus
 import info.firozansari.cleanarchitecture.core.mvi.MviViewModel
 import info.firozansari.cleanarchitecture.feature.users.navigation.UserDetailRoute
-import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 /**
  * MVI ViewModel managing a single team member's profile and assigned tasks.
@@ -71,10 +73,7 @@ class UserDetailViewModel @Inject constructor(
         }
     }
 
-    private fun cycleStatus(
-        taskId: Long,
-        currentStatus: TaskStatus,
-    ) {
+    private fun cycleStatus(taskId: Long, currentStatus: TaskStatus) {
         viewModelScope.launch {
             val nextStatus = currentStatus.next()
             updateTaskStatus(taskId = taskId, newStatus = nextStatus)

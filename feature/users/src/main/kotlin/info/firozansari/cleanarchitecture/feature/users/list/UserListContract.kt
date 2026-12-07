@@ -35,56 +35,35 @@ object UserListContract {
 
     /** User interactions dispatched from [UserListScreen]. */
     sealed interface Intent : UiIntent {
-        data class SearchQueryChanged(
-            val query: String,
-        ) : Intent
+        data class SearchQueryChanged(val query: String) : Intent
 
-        data class RoleFilterSelected(
-            val role: UserRole?,
-        ) : Intent
+        data class RoleFilterSelected(val role: UserRole?) : Intent
 
         data object ToggleFavoritesOnly : Intent
 
-        data class ToggleUserFavorite(
-            val userId: Long,
-            val isFavorite: Boolean,
-        ) : Intent
+        data class ToggleUserFavorite(val userId: Long, val isFavorite: Boolean) : Intent
 
-        data class UserClicked(
-            val userId: Long,
-        ) : Intent
+        data class UserClicked(val userId: Long) : Intent
 
         data object OpenAddUserDialog : Intent
 
         data object DismissAddUserDialog : Intent
 
-        data class EditorNameChanged(
-            val value: String,
-        ) : Intent
+        data class EditorNameChanged(val value: String) : Intent
 
-        data class EditorEmailChanged(
-            val value: String,
-        ) : Intent
+        data class EditorEmailChanged(val value: String) : Intent
 
-        data class EditorRoleChanged(
-            val role: UserRole,
-        ) : Intent
+        data class EditorRoleChanged(val role: UserRole) : Intent
 
-        data class EditorBioChanged(
-            val value: String,
-        ) : Intent
+        data class EditorBioChanged(val value: String) : Intent
 
         data object SaveNewUser : Intent
     }
 
     /** One-off side effects emitted by [UserListViewModel]. */
     sealed interface Effect : UiEffect {
-        data class NavigateToUserDetail(
-            val userId: Long,
-        ) : Effect
+        data class NavigateToUserDetail(val userId: Long) : Effect
 
-        data class ShowMessage(
-            val message: String,
-        ) : Effect
+        data class ShowMessage(val message: String) : Effect
     }
 }

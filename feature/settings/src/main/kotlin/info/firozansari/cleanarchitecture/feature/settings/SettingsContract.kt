@@ -19,13 +19,9 @@ object SettingsContract {
 
     /** User intents dispatched from [SettingsScreen]. */
     sealed interface Intent : UiIntent {
-        data class SelectThemeMode(
-            val themeMode: ThemeMode,
-        ) : Intent
+        data class SelectThemeMode(val themeMode: ThemeMode) : Intent
 
-        data class ToggleCompactTaskCards(
-            val enabled: Boolean,
-        ) : Intent
+        data class ToggleCompactTaskCards(val enabled: Boolean) : Intent
 
         data object RequestResetSampleData : Intent
 
@@ -36,8 +32,6 @@ object SettingsContract {
 
     /** One-off side effects emitted by [SettingsViewModel]. */
     sealed interface Effect : UiEffect {
-        data class ShowMessage(
-            val message: String,
-        ) : Effect
+        data class ShowMessage(val message: String) : Effect
     }
 }

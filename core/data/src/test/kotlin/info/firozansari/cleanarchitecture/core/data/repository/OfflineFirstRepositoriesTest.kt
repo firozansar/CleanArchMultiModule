@@ -100,11 +100,7 @@ private class InMemoryTaskDao : TaskDao {
 
     override suspend fun upsertAll(entities: List<TaskEntity>): List<Long> = entities.map { upsert(it) }
 
-    override suspend fun updateStatus(
-        taskId: Long,
-        status: TaskStatus,
-        updatedAtEpochMillis: Long,
-    ): Int {
+    override suspend fun updateStatus(taskId: Long, status: TaskStatus, updatedAtEpochMillis: Long): Int {
         val exists = items.value.any { it.id == taskId }
         if (!exists) return 0
         items.update { list ->

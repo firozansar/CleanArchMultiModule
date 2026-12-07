@@ -24,10 +24,7 @@ object UserDetailContract {
 
         data object ToggleFavorite : Intent
 
-        data class CycleTaskStatus(
-            val taskId: Long,
-            val currentStatus: TaskStatus,
-        ) : Intent
+        data class CycleTaskStatus(val taskId: Long, val currentStatus: TaskStatus) : Intent
 
         data object RequestDelete : Intent
 
@@ -40,8 +37,6 @@ object UserDetailContract {
     sealed interface Effect : UiEffect {
         data object NavigateBack : Effect
 
-        data class ShowMessage(
-            val message: String,
-        ) : Effect
+        data class ShowMessage(val message: String) : Effect
     }
 }

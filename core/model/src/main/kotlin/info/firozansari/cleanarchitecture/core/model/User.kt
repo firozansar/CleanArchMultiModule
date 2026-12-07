@@ -3,9 +3,7 @@ package info.firozansari.cleanarchitecture.core.model
 /**
  * Functional role of a team member within the workspace.
  */
-enum class UserRole(
-    val displayName: String,
-) {
+enum class UserRole(val displayName: String) {
     ENGINEERING("Engineering"),
     DESIGN("Design"),
     PRODUCT("Product"),

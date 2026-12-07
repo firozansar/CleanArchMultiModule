@@ -1,9 +1,9 @@
 package info.firozansari.cleanarchitecture.core.common
 
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 
 /**
  * Abstraction over [CoroutineDispatcher]s to ensure deterministic, testable concurrency.

@@ -39,9 +39,7 @@ interface UiEffect
  * @param E One-off side effect implementing [UiEffect].
  * @param initialState Starting state emitted immediately upon creation.
  */
-abstract class MviViewModel<S : UiState, I : UiIntent, E : UiEffect>(
-    initialState: S,
-) : ViewModel() {
+abstract class MviViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialState: S) : ViewModel() {
 
     private val _state = MutableStateFlow(initialState)
 

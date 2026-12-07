@@ -13,13 +13,13 @@ import info.firozansari.cleanarchitecture.core.common.runAppCatching
 import info.firozansari.cleanarchitecture.core.domain.repository.PreferencesRepository
 import info.firozansari.cleanarchitecture.core.model.ThemeMode
 import info.firozansari.cleanarchitecture.core.model.UserPreferences
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [PreferencesRepository] implementation backed by Jetpack Preferences DataStore.
@@ -60,6 +60,7 @@ internal class DataStorePreferencesRepository @Inject constructor(
             dataStore.edit { prefs ->
                 prefs[KEY_THEME_MODE] = themeMode.name
             }
+            Unit
         }
     }
 
@@ -75,6 +76,7 @@ internal class DataStorePreferencesRepository @Inject constructor(
             dataStore.edit { prefs ->
                 prefs[KEY_COMPACT_TASK_CARDS] = enabled
             }
+            Unit
         }
     }
 

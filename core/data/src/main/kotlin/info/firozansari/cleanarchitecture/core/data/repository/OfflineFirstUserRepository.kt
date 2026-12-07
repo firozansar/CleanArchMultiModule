@@ -10,11 +10,11 @@ import info.firozansari.cleanarchitecture.core.database.SampleDataSeeder
 import info.firozansari.cleanarchitecture.core.database.dao.UserDao
 import info.firozansari.cleanarchitecture.core.domain.repository.UserRepository
 import info.firozansari.cleanarchitecture.core.model.User
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Offline-first [UserRepository] backed by Room [UserDao].
@@ -46,10 +46,7 @@ internal class OfflineFirstUserRepository @Inject constructor(
         }
     }
 
-    override suspend fun setFavorite(
-        userId: Long,
-        isFavorite: Boolean,
-    ): AppResult<Unit> = withContext(dispatchers.io) {
+    override suspend fun setFavorite(userId: Long, isFavorite: Boolean): AppResult<Unit> = withContext(dispatchers.io) {
         runAppCatching(
             errorMapper = { throwable ->
                 AppError.Storage(

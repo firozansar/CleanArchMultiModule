@@ -20,9 +20,7 @@ import javax.inject.Singleton
 object DatabaseModule {
     @Provides
     @Singleton
-    fun provideCleanArchDatabase(
-        @ApplicationContext context: Context,
-    ): CleanArchDatabase = Room.databaseBuilder(
+    fun provideCleanArchDatabase(@ApplicationContext context: Context): CleanArchDatabase = Room.databaseBuilder(
         context,
         CleanArchDatabase::class.java,
         CleanArchDatabase.DATABASE_NAME,

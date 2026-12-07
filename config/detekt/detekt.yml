@@ -1,7 +1,7 @@
 config:
   validation: true
   warningsAsErrors: false
-  checkExhaustive: false
+  checkExhaustiveness: false
 
 complexity:
   active: true
@@ -42,7 +42,7 @@ exceptions:
   active: true
   TooGenericExceptionCaught:
     active: true
-    ignoreCaughtExceptionNames: ['expected', 'ignored']
+    allowedExceptionNameRegex: '_|(ignore|expected).*'
 
 naming:
   active: true

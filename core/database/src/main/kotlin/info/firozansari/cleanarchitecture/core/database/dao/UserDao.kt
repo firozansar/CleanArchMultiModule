@@ -27,10 +27,7 @@ interface UserDao {
     suspend fun upsertAll(entities: List<UserEntity>): List<Long>
 
     @Query("UPDATE users SET is_favorite = :isFavorite WHERE id = :userId")
-    suspend fun setFavorite(
-        userId: Long,
-        isFavorite: Boolean,
-    ): Int
+    suspend fun setFavorite(userId: Long, isFavorite: Boolean): Int
 
     @Query("DELETE FROM users WHERE id = :userId")
     suspend fun deleteById(userId: Long): Int

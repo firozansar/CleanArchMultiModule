@@ -10,11 +10,11 @@ import info.firozansari.cleanarchitecture.core.database.dao.TaskDao
 import info.firozansari.cleanarchitecture.core.domain.repository.TaskRepository
 import info.firozansari.cleanarchitecture.core.model.Task
 import info.firozansari.cleanarchitecture.core.model.TaskStatus
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Offline-first [TaskRepository] backed by Room [TaskDao].

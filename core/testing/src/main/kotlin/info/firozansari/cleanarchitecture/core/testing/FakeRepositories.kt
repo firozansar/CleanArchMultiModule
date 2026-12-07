@@ -19,9 +19,7 @@ import kotlinx.coroutines.flow.update
 /**
  * In-memory reactive fake [UserRepository] for deterministic unit tests.
  */
-class FakeUserRepository(
-    initialUsers: List<User> = emptyList(),
-) : UserRepository {
+class FakeUserRepository(initialUsers: List<User> = emptyList()) : UserRepository {
     private val usersFlow = MutableStateFlow(initialUsers)
     private var nextId: Long = (initialUsers.maxOfOrNull { it.id } ?: 0L) + 1L
 
@@ -48,10 +46,7 @@ class FakeUserRepository(
         return AppResult.Success(assignedId)
     }
 
-    override suspend fun setFavorite(
-        userId: Long,
-        isFavorite: Boolean,
-    ): AppResult<Unit> {
+    override suspend fun setFavorite(userId: Long, isFavorite: Boolean): AppResult<Unit> {
         forcedError?.let { return AppResult.Failure(it) }
         val exists = usersFlow.value.any { it.id == userId }
         if (!exists) return AppResult.Failure(AppError.NotFound("User", userId))
@@ -82,9 +77,7 @@ class FakeUserRepository(
 /**
  * In-memory reactive fake [TaskRepository] for deterministic unit tests.
  */
-class FakeTaskRepository(
-    initialTasks: List<Task> = emptyList(),
-) : TaskRepository {
+class FakeTaskRepository(initialTasks: List<Task> = emptyList()) : TaskRepository {
     private val tasksFlow = MutableStateFlow(initialTasks)
     private var nextId: Long = (initialTasks.maxOfOrNull { it.id } ?: 0L) + 1L
 
@@ -142,9 +135,7 @@ class FakeTaskRepository(
 /**
  * In-memory reactive fake [PreferencesRepository] for deterministic unit tests.
  */
-class FakePreferencesRepository(
-    initialPreferences: UserPreferences = UserPreferences(),
-) : PreferencesRepository {
+class FakePreferencesRepository(initialPreferences: UserPreferences = UserPreferences()) : PreferencesRepository {
     private val prefsFlow = MutableStateFlow(initialPreferences)
 
     /** Optional error injected to simulate preference persistence failures. */

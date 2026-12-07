@@ -22,3 +22,17 @@ dependencies {
     testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.robolectric)
 }
+
+configurations.configureEach {
+    if (name.contains("UnitTest", ignoreCase = true)) {
+        resolutionStrategy {
+            force(
+                "org.ow2.asm:asm:9.9",
+                "org.ow2.asm:asm-commons:9.9",
+                "org.ow2.asm:asm-util:9.9",
+                "org.ow2.asm:asm-analysis:9.9",
+                "org.ow2.asm:asm-tree:9.9",
+            )
+        }
+    }
+}

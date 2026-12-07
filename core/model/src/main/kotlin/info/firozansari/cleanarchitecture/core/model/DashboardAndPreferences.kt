@@ -18,9 +18,7 @@ data class DashboardSummary(
 /**
  * User-selectable application appearance mode.
  */
-enum class ThemeMode(
-    val displayName: String,
-) {
+enum class ThemeMode(val displayName: String) {
     SYSTEM("System Default"),
     LIGHT("Light"),
     DARK("Dark"),
@@ -29,7 +27,4 @@ enum class ThemeMode(
 /**
  * Persisted user preferences.
  */
-data class UserPreferences(
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val compactTaskCards: Boolean = false,
-)
+data class UserPreferences(val themeMode: ThemeMode = ThemeMode.SYSTEM, val compactTaskCards: Boolean = false)

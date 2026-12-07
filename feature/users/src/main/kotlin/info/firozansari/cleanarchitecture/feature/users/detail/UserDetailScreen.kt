@@ -52,10 +52,7 @@ import info.firozansari.cleanarchitecture.core.model.UserDetail
  * Stateful route composable connecting [UserDetailViewModel] to [UserDetailScreen].
  */
 @Composable
-fun UserDetailRouteScreen(
-    onNavigateBack: () -> Unit,
-    viewModel: UserDetailViewModel = hiltViewModel(),
-) {
+fun UserDetailRouteScreen(onNavigateBack: () -> Unit, viewModel: UserDetailViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -253,10 +250,7 @@ private fun UserDetailContent(
 }
 
 @Composable
-private fun AssignedTaskCard(
-    task: Task,
-    onCycleStatus: () -> Unit,
-) {
+private fun AssignedTaskCard(task: Task, onCycleStatus: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),

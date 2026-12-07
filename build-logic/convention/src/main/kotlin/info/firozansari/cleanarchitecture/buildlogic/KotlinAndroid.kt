@@ -14,7 +14,11 @@ internal fun Project.configureKotlinAndroid(extension: ApplicationExtension) {
     val targetSdkVersion = libs.findVersion("targetSdk").get().toString().toInt()
 
     extension.apply {
-        compileSdk = compileSdkVersion
+        compileSdk {
+            version = release(compileSdkVersion) {
+                minorApiLevel = 2
+            }
+        }
 
         defaultConfig {
             minSdk = minSdkVersion
@@ -31,8 +35,6 @@ internal fun Project.configureKotlinAndroid(extension: ApplicationExtension) {
             abortOnError = true
             warningsAsErrors = false
             checkDependencies = true
-            htmlReport = true
-            xmlReport = true
             disable += setOf(
                 "GradleDependency",
                 "AndroidGradlePluginVersion",
@@ -49,7 +51,11 @@ internal fun Project.configureKotlinAndroid(extension: LibraryExtension) {
     val minSdkVersion = libs.findVersion("minSdk").get().toString().toInt()
 
     extension.apply {
-        compileSdk = compileSdkVersion
+        compileSdk {
+            version = release(compileSdkVersion) {
+                minorApiLevel = 2
+            }
+        }
 
         defaultConfig {
             minSdk = minSdkVersion
@@ -67,8 +73,6 @@ internal fun Project.configureKotlinAndroid(extension: LibraryExtension) {
         lint {
             abortOnError = true
             warningsAsErrors = false
-            htmlReport = true
-            xmlReport = true
             disable += setOf(
                 "GradleDependency",
                 "AndroidGradlePluginVersion",

@@ -46,11 +46,7 @@ import info.firozansari.cleanarchitecture.core.model.TaskStatus
 
 /** Circular initials avatar for a team member. */
 @Composable
-fun UserAvatar(
-    initials: String,
-    modifier: Modifier = Modifier,
-    size: Dp = 44.dp,
-) {
+fun UserAvatar(initials: String, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     Box(
         modifier = modifier
             .size(size)
@@ -69,10 +65,7 @@ fun UserAvatar(
 
 /** Compact colored badge displaying a [TaskStatus]. */
 @Composable
-fun TaskStatusBadge(
-    status: TaskStatus,
-    modifier: Modifier = Modifier,
-) {
+fun TaskStatusBadge(status: TaskStatus, modifier: Modifier = Modifier) {
     val accent = when (status) {
         TaskStatus.TODO -> StatusColors.Todo
         TaskStatus.IN_PROGRESS -> StatusColors.InProgress
@@ -95,10 +88,7 @@ fun TaskStatusBadge(
 
 /** Compact colored badge displaying a [TaskPriority]. */
 @Composable
-fun TaskPriorityBadge(
-    priority: TaskPriority,
-    modifier: Modifier = Modifier,
-) {
+fun TaskPriorityBadge(priority: TaskPriority, modifier: Modifier = Modifier) {
     val (container, content) = when (priority) {
         TaskPriority.HIGH -> StatusColors.HighPriorityContainer to StatusColors.HighPriority
         TaskPriority.MEDIUM -> StatusColors.MediumPriorityContainer to StatusColors.MediumPriority
@@ -188,12 +178,7 @@ fun SectionHeader(
 
 /** Search input bar with clear button. */
 @Composable
-fun AppSearchBar(
-    query: String,
-    placeholder: String,
-    onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun AppSearchBar(query: String, placeholder: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
@@ -222,10 +207,7 @@ fun AppSearchBar(
 
 /** Centered loading spinner. */
 @Composable
-fun LoadingStateView(
-    message: String = "Loading...",
-    modifier: Modifier = Modifier,
-) {
+fun LoadingStateView(message: String = "Loading...", modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -288,11 +270,7 @@ fun EmptyStateView(
 
 /** Centered error state with retry action. */
 @Composable
-fun ErrorStateView(
-    message: String,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun ErrorStateView(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()

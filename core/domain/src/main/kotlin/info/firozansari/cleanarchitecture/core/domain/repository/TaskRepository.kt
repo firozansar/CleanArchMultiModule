@@ -22,11 +22,7 @@ interface TaskRepository {
     suspend fun upsertTask(task: Task): AppResult<Long>
 
     /** Updates the workflow [status] and modification timestamp for [taskId]. */
-    suspend fun updateTaskStatus(
-        taskId: Long,
-        status: TaskStatus,
-        updatedAtEpochMillis: Long,
-    ): AppResult<Unit>
+    suspend fun updateTaskStatus(taskId: Long, status: TaskStatus, updatedAtEpochMillis: Long): AppResult<Unit>
 
     /** Permanently deletes the task identified by [taskId]. */
     suspend fun deleteTask(taskId: Long): AppResult<Unit>

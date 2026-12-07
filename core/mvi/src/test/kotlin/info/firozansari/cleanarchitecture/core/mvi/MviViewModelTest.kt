@@ -14,9 +14,7 @@ import org.junit.Test
 class MviViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
 
-    private data class CounterState(
-        val count: Int = 0,
-    ) : UiState
+    private data class CounterState(val count: Int = 0) : UiState
 
     private sealed interface CounterIntent : UiIntent {
         data object Increment : CounterIntent
@@ -25,14 +23,13 @@ class MviViewModelTest {
     }
 
     private sealed interface CounterEffect : UiEffect {
-        data class Toast(
-            val value: Int,
-        ) : CounterEffect
+        data class Toast(val value: Int) : CounterEffect
     }
 
-    private class CounterViewModel : MviViewModel<CounterState, CounterIntent, CounterEffect>(
-        initialState = CounterState(),
-    ) {
+    private class CounterViewModel :
+        MviViewModel<CounterState, CounterIntent, CounterEffect>(
+            initialState = CounterState(),
+        ) {
         override fun onIntent(intent: CounterIntent) {
             when (intent) {
                 CounterIntent.Increment -> updateState { copy(count = count + 1) }
@@ -52,22 +49,23 @@ class MviViewModelTest {
     }
 
     @Test
-    fun `updateState updates StateFlow atomically and emitEffect delivers one-shot effects`() = runTest(testDispatcher) {
-        val viewModel = CounterViewModel()
+    fun `updateState updates StateFlow atomically and emitEffect delivers one-shot effects`() =
+        runTest(testDispatcher) {
+            val viewModel = CounterViewModel()
 
-        viewModel.state.test {
-            assertThat(awaitItem()).isEqualTo(CounterState(count = 0))
-            viewModel.onIntent(CounterIntent.Increment)
-            assertThat(awaitItem()).isEqualTo(CounterState(count = 1))
-            viewModel.onIntent(CounterIntent.Increment)
-            assertThat(awaitItem()).isEqualTo(CounterState(count = 2))
-            cancelAndIgnoreRemainingEvents()
-        }
+            viewModel.state.test {
+                assertThat(awaitItem()).isEqualTo(CounterState(count = 0))
+                viewModel.onIntent(CounterIntent.Increment)
+                assertThat(awaitItem()).isEqualTo(CounterState(count = 1))
+                viewModel.onIntent(CounterIntent.Increment)
+                assertThat(awaitItem()).isEqualTo(CounterState(count = 2))
+                cancelAndIgnoreRemainingEvents()
+            }
 
-        viewModel.effects.test {
-            viewModel.onIntent(CounterIntent.EmitToast)
-            assertThat(awaitItem()).isEqualTo(CounterEffect.Toast(value = 2))
-            cancelAndIgnoreRemainingEvents()
+            viewModel.effects.test {
+                viewModel.onIntent(CounterIntent.EmitToast)
+                assertThat(awaitItem()).isEqualTo(CounterEffect.Toast(value = 2))
+                cancelAndIgnoreRemainingEvents()
+            }
         }
-    }
 }

@@ -68,10 +68,7 @@ import info.firozansari.cleanarchitecture.core.model.User
  * Stateful route composable connecting [TaskListViewModel] to [TaskListScreen].
  */
 @Composable
-fun TaskListRouteScreen(
-    onNavigateToUserDetail: (Long) -> Unit,
-    viewModel: TaskListViewModel = hiltViewModel(),
-) {
+fun TaskListRouteScreen(onNavigateToUserDetail: (Long) -> Unit, viewModel: TaskListViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 

@@ -7,14 +7,10 @@ import kotlinx.coroutines.CancellationException
  */
 sealed interface AppResult<out T> {
     /** Operation succeeded with [data]. */
-    data class Success<out T>(
-        val data: T,
-    ) : AppResult<T>
+    data class Success<out T>(val data: T) : AppResult<T>
 
     /** Operation failed with a domain-level [error]. */
-    data class Failure(
-        val error: AppError,
-    ) : AppResult<Nothing>
+    data class Failure(val error: AppError) : AppResult<Nothing>
 
     /** Returns the wrapped value if [Success], or `null` otherwise. */
     fun getOrNull(): T? = when (this) {

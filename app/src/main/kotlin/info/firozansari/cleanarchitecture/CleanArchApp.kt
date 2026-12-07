@@ -4,10 +4,10 @@ import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
 import info.firozansari.cleanarchitecture.core.common.DispatcherProvider
 import info.firozansari.cleanarchitecture.core.database.SampleDataSeeder
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Application entry point initializing Hilt dependency injection and seeding

@@ -6,9 +6,9 @@ import info.firozansari.cleanarchitecture.core.model.DashboardSummary
 import info.firozansari.cleanarchitecture.core.model.TaskPriority
 import info.firozansari.cleanarchitecture.core.model.TaskStatus
 import info.firozansari.cleanarchitecture.core.model.TaskWithAssignee
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import javax.inject.Inject
 
 /**
  * Combines team and task streams into an aggregated [DashboardSummary].

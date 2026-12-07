@@ -57,10 +57,7 @@ import info.firozansari.cleanarchitecture.core.model.UserRole
  * Stateful route composable connecting [UserListViewModel] to [UserListScreen].
  */
 @Composable
-fun UserListRouteScreen(
-    onNavigateToUserDetail: (Long) -> Unit,
-    viewModel: UserListViewModel = hiltViewModel(),
-) {
+fun UserListRouteScreen(onNavigateToUserDetail: (Long) -> Unit, viewModel: UserListViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -199,11 +196,7 @@ private fun UserFilterRow(
 }
 
 @Composable
-private fun UserCard(
-    user: User,
-    onClick: () -> Unit,
-    onToggleFavorite: () -> Unit,
-) {
+private fun UserCard(user: User, onClick: () -> Unit, onToggleFavorite: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -257,10 +250,7 @@ private fun UserCard(
 }
 
 @Composable
-private fun AddUserDialog(
-    editor: UserEditorState,
-    onIntent: (UserListContract.Intent) -> Unit,
-) {
+private fun AddUserDialog(editor: UserEditorState, onIntent: (UserListContract.Intent) -> Unit) {
     AlertDialog(
         onDismissRequest = { onIntent(UserListContract.Intent.DismissAddUserDialog) },
         title = { Text(text = "New Team Member") },

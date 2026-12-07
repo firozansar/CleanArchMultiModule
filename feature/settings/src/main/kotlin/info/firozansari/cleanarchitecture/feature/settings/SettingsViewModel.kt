@@ -2,14 +2,16 @@ package info.firozansari.cleanarchitecture.feature.settings
 
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import info.firozansari.cleanarchitecture.core.common.onFailure
+import info.firozansari.cleanarchitecture.core.common.onSuccess
 import info.firozansari.cleanarchitecture.core.domain.usecase.ObserveUserPreferencesUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.ResetSampleDataUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.UpdateCompactModeUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.UpdateThemeModeUseCase
 import info.firozansari.cleanarchitecture.core.model.ThemeMode
 import info.firozansari.cleanarchitecture.core.mvi.MviViewModel
-import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 /**
  * MVI ViewModel managing application preferences and demo dataset resets.

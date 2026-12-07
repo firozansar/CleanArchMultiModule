@@ -2,18 +2,20 @@ package info.firozansari.cleanarchitecture.feature.users.list
 
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import info.firozansari.cleanarchitecture.core.common.onFailure
+import info.firozansari.cleanarchitecture.core.common.onSuccess
 import info.firozansari.cleanarchitecture.core.domain.usecase.ObserveUsersUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.SaveUserUseCase
 import info.firozansari.cleanarchitecture.core.domain.usecase.ToggleUserFavoriteUseCase
 import info.firozansari.cleanarchitecture.core.model.User
 import info.firozansari.cleanarchitecture.core.model.UserRole
 import info.firozansari.cleanarchitecture.core.mvi.MviViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * MVI ViewModel managing search, filtering, favorite toggling, and creation of team members.
@@ -108,10 +110,7 @@ class UserListViewModel @Inject constructor(
         updateState { copy(editor = editor?.transform()) }
     }
 
-    private fun toggleFavorite(
-        userId: Long,
-        isFavorite: Boolean,
-    ) {
+    private fun toggleFavorite(userId: Long, isFavorite: Boolean) {
         viewModelScope.launch {
             toggleUserFavorite(userId = userId, isFavorite = isFavorite).onFailure { error ->
                 emitEffect(UserListContract.Effect.ShowMessage(error.message))
