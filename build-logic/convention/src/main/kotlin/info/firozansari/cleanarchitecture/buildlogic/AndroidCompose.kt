@@ -4,6 +4,8 @@ import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.LibraryExtension
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.withType
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 internal fun Project.configureAndroidCompose(extension: ApplicationExtension) {
     extension.apply {
@@ -24,6 +26,11 @@ internal fun Project.configureAndroidCompose(extension: LibraryExtension) {
 }
 
 private fun Project.configureComposeDependencies() {
+    tasks.withType<KotlinCompile>().configureEach {
+        compilerOptions {
+            freeCompilerArgs.add("-opt-in=androidx.compose.material3.ExperimentalMaterial3Api")
+        }
+    }
     dependencies {
         val bom = libs.findLibrary("androidx-compose-bom").get()
         add("implementation", platform(bom))

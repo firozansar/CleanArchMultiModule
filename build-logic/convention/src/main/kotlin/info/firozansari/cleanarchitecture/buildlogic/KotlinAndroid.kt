@@ -80,14 +80,15 @@ internal fun Project.configureKotlinAndroid(extension: LibraryExtension) {
     configureKotlinCompiler()
 }
 
-internal fun Project.configureKotlinCompiler() {
+internal fun Project.configureKotlinCompiler(includeAndroidOptIns: Boolean = true) {
     tasks.withType<KotlinCompile>().configureEach {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
-            freeCompilerArgs.addAll(
-                "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
-                "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
-            )
+            if (includeAndroidOptIns) {
+                freeCompilerArgs.addAll(
+                    "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
+                )
+            }
         }
     }
 }

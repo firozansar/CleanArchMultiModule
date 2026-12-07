@@ -16,7 +16,7 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
                 targetCompatibility = JavaVersion.VERSION_17
             }
 
-            configureKotlinCompiler()
+            configureKotlinCompiler(includeAndroidOptIns = false)
         }
     }
 }

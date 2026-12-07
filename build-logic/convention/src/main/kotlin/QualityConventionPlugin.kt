@@ -21,7 +21,7 @@ class QualityConventionPlugin : Plugin<Project> {
             }
 
             tasks.withType<Detekt>().configureEach {
-                basePath.set(rootProject.projectDir)
+                basePath.set(rootProject.projectDir.absolutePath)
                 reports {
                     html.required.set(true)
                     checkstyle.required.set(true)

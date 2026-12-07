@@ -27,34 +27,34 @@ sealed interface AppResult<out T> {
         is Success -> null
         is Failure -> error
     }
+}
 
-    /** Transforms the value when [Success], preserving [Failure] unchanged. */
-    inline fun <R> map(transform: (T) -> R): AppResult<R> = when (this) {
-        is Success -> Success(transform(data))
-        is Failure -> this
-    }
+/** Transforms the value when [AppResult.Success], preserving [AppResult.Failure] unchanged. */
+inline fun <T, R> AppResult<T>.map(transform: (T) -> R): AppResult<R> = when (this) {
+    is AppResult.Success -> AppResult.Success(transform(data))
+    is AppResult.Failure -> this
+}
 
-    /** Chains another [AppResult]-returning computation when [Success]. */
-    inline fun <R> flatMap(transform: (T) -> AppResult<R>): AppResult<R> = when (this) {
-        is Success -> transform(data)
-        is Failure -> this
-    }
+/** Chains another [AppResult]-returning computation when [AppResult.Success]. */
+inline fun <T, R> AppResult<T>.flatMap(transform: (T) -> AppResult<R>): AppResult<R> = when (this) {
+    is AppResult.Success -> transform(data)
+    is AppResult.Failure -> this
+}
 
-    /** Invokes [action] when this result is [Success] and returns `this`. */
-    inline fun onSuccess(action: (T) -> Unit): AppResult<T> {
-        if (this is Success) {
-            action(data)
-        }
-        return this
+/** Invokes [action] when this result is [AppResult.Success] and returns `this`. */
+inline fun <T> AppResult<T>.onSuccess(action: (T) -> Unit): AppResult<T> {
+    if (this is AppResult.Success) {
+        action(data)
     }
+    return this
+}
 
-    /** Invokes [action] when this result is [Failure] and returns `this`. */
-    inline fun onFailure(action: (AppError) -> Unit): AppResult<T> {
-        if (this is Failure) {
-            action(error)
-        }
-        return this
+/** Invokes [action] when this result is [AppResult.Failure] and returns `this`. */
+inline fun <T> AppResult<T>.onFailure(action: (AppError) -> Unit): AppResult<T> {
+    if (this is AppResult.Failure) {
+        action(error)
     }
+    return this
 }
 
 /**

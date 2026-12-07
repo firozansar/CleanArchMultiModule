@@ -1,7 +1,7 @@
 [versions]
 # Build & SDK
-androidGradlePlugin = "9.1.1"
-compileSdk = "36"
+androidGradlePlugin = "9.4.1"
+compileSdk = "37"
 minSdk = "26"
 targetSdk = "36"
 
