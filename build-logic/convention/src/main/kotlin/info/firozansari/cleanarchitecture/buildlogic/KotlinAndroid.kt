@@ -54,7 +54,9 @@ internal fun Project.configureKotlinAndroid(extension: LibraryExtension) {
         defaultConfig {
             minSdk = minSdkVersion
             testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-            consumerProguardFiles("consumer-rules.pro")
+            if (file("consumer-rules.pro").exists()) {
+                consumerProguardFiles("consumer-rules.pro")
+            }
         }
 
         compileOptions {
