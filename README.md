@@ -59,7 +59,7 @@ flowchart TD
 
 | Category | Technology |
 | --- | --- |
-| Language & Async | Kotlin 2.3, Coroutines & Flow, Kotlinx Serialization |
+| Language & Async | Kotlin 2.4, Coroutines & Flow, Kotlinx Serialization |
 | UI | Jetpack Compose (Material 3), Type-Safe Navigation Compose |
 | Architecture | Multi-Module Clean Architecture + MVI (`UiState`, `UiIntent`, `UiEffect`) |
 | Dependency Injection | Hilt with KSP2 |

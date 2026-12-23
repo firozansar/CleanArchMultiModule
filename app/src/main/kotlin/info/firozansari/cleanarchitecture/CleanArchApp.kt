@@ -2,6 +2,7 @@ package info.firozansari.cleanarchitecture
 
 import android.app.Application
 import android.os.StrictMode
+import androidx.tracing.trace
 import dagger.hilt.android.HiltAndroidApp
 import info.firozansari.cleanarchitecture.core.common.DispatcherProvider
 import info.firozansari.cleanarchitecture.core.database.SampleDataSeeder
@@ -22,12 +23,16 @@ class CleanArchApp : Application() {
     private val appScope by lazy { CoroutineScope(SupervisorJob() + dispatchers.io) }
 
     override fun onCreate() {
-        if (BuildConfig.DEBUG) {
-            enableStrictMode()
-        }
-        super.onCreate()
-        appScope.launch {
-            sampleDataSeeder.seedIfEmpty()
+        trace("CleanArchApp.onCreate") {
+            if (BuildConfig.DEBUG) {
+                enableStrictMode()
+            }
+            super.onCreate()
+            appScope.launch {
+                trace("CleanArchApp.seedIfEmpty") {
+                    sampleDataSeeder.seedIfEmpty()
+                }
+            }
         }
     }
 
