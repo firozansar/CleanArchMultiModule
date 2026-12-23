@@ -17,6 +17,36 @@ subprojects {
     pluginManager.apply("com.autonomousapps.dependency-analysis")
 }
 
+dependencyAnalysis {
+    issues {
+        all {
+            // Avoid noisy advice from Compose BOM, Hilt, Room, and convention-plugin bundles.
+            onUsedTransitiveDependencies {
+                severity("ignore")
+            }
+            onIncorrectConfiguration {
+                severity("ignore")
+            }
+            onUnusedDependencies {
+                exclude(
+                    "app.cash.turbine:turbine",
+                    "com.google.truth:truth",
+                    "androidx.compose.ui:ui-graphics",
+                    "androidx.compose.ui:ui-tooling-preview",
+                    "androidx.compose.material:material-icons-extended",
+                    "androidx.compose.ui:ui-test-junit4",
+                    "androidx.lifecycle:lifecycle-runtime-ktx",
+                    "androidx.lifecycle:lifecycle-viewmodel-ktx",
+                    "org.jetbrains.kotlinx:kotlinx-serialization-json",
+                )
+            }
+            onDuplicateClassWarnings {
+                exclude("org/jetbrains/annotations/NotNull")
+            }
+        }
+    }
+}
+
 dependencies {
     kover(project(":core:common"))
     kover(project(":core:model"))
@@ -76,4 +106,15 @@ gradle.projectsEvaluated {
             subproject.tasks.findByName("test")?.let { dependsOn(it) }
         }
     }
+}
+
+tasks.register("verifyAll") {
+    group = "verification"
+    description = "Runs full build (:app:assembleDebug, androidTest compile), all unit tests, quality checks, and buildHealth."
+    dependsOn(
+        ":app:assembleDebug",
+        ":app:compileDebugAndroidTestKotlin",
+        qualityCheck,
+        "buildHealth",
+    )
 }

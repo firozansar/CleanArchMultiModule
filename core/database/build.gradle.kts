@@ -17,9 +17,7 @@ dependencies {
     implementation(projects.core.model)
 
     testImplementation(libs.bundles.unit.testing)
-    testImplementation(libs.room.testing)
     testImplementation(libs.androidx.test.core)
-    testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.robolectric)
 }
 

@@ -108,6 +108,9 @@ CleanArchMultiModule/
 ### Common Gradle Commands
 
 ```bash
+# Run full build + tests + quality checks + dependency analysis in one task
+./gradlew verifyAll
+
 # Assemble debug APK
 ./gradlew :app:assembleDebug
 

@@ -11,7 +11,6 @@ android {
 }
 
 dependencies {
-    api(projects.core.common)
     api(libs.androidx.lifecycle.viewmodel.ktx)
     api(libs.kotlinx.coroutines.core)
 
