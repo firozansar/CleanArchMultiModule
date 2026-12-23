@@ -11,6 +11,17 @@ android {
         applicationId = "info.firozansari.cleanarchitecture"
         versionCode = 2
         versionName = "2.0.1"
+
+        // Isolate each instrumented test with Android Test Orchestrator.
+        testInstrumentationRunnerArguments["clearPackageData"] = "true"
+
+        // Quarantine @FlakyTest tests out of the default lane; run them via -PincludeFlaky=true.
+        val includeFlaky = providers.gradleProperty("includeFlaky").orNull.toBoolean()
+        if (includeFlaky) {
+            testInstrumentationRunnerArguments["annotation"] = "androidx.test.filters.FlakyTest"
+        } else {
+            testInstrumentationRunnerArguments["notAnnotation"] = "androidx.test.filters.FlakyTest"
+        }
     }
 
     buildFeatures {
@@ -25,6 +36,21 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+        }
+    }
+
+    testOptions {
+        execution = "ANDROIDX_TEST_ORCHESTRATOR"
+        animationsDisabled = true
+
+        managedDevices {
+            localDevices {
+                create("pixel6Api35") {
+                    device = "Pixel 6"
+                    apiLevel = 35
+                    systemImageSource = "aosp-atd"
+                }
+            }
         }
     }
 
@@ -58,4 +84,5 @@ dependencies {
     testImplementation(libs.bundles.unit.testing)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
+    androidTestUtil(libs.androidx.test.orchestrator)
 }
