@@ -22,20 +22,21 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * MVI ViewModel managing task filtering, CRUD operations, status transitions, and undo deletion.
- */
+/** MVI ViewModel managing task filtering, CRUD operations, status transitions, and undo deletion. */
 @HiltViewModel
-class TaskListViewModel @Inject constructor(
+class TaskListViewModel
+@Inject
+constructor(
     private val observeTasks: ObserveTasksUseCase,
     private val observeUsers: ObserveUsersUseCase,
     private val observeUserPreferences: ObserveUserPreferencesUseCase,
     private val saveTask: SaveTaskUseCase,
     private val updateTaskStatus: UpdateTaskStatusUseCase,
     private val deleteTask: DeleteTaskUseCase,
-) : MviViewModel<TaskListContract.State, TaskListContract.Intent, TaskListContract.Effect>(
-    initialState = TaskListContract.State(),
-) {
+) :
+    MviViewModel<TaskListContract.State, TaskListContract.Intent, TaskListContract.Effect>(
+        initialState = TaskListContract.State(),
+    ) {
     private val filterFlow = MutableStateFlow(TaskFilter())
 
     init {
@@ -52,9 +53,10 @@ class TaskListViewModel @Inject constructor(
             is TaskListContract.Intent.CycleTaskStatus -> cycleStatus(intent.taskId, intent.currentStatus)
             is TaskListContract.Intent.DeleteTask -> removeTask(intent.task)
             is TaskListContract.Intent.UndoDeleteTask -> restoreTask(intent.task)
-            is TaskListContract.Intent.AssigneeClicked -> emitEffect(
-                TaskListContract.Effect.NavigateToUserDetail(intent.userId),
-            )
+            is TaskListContract.Intent.AssigneeClicked ->
+                emitEffect(
+                    TaskListContract.Effect.NavigateToUserDetail(intent.userId),
+                )
             else -> handleEditorIntent(intent)
         }
     }
@@ -64,9 +66,10 @@ class TaskListViewModel @Inject constructor(
             TaskListContract.Intent.OpenCreateTaskDialog -> updateState { copy(editor = TaskEditorState()) }
             is TaskListContract.Intent.OpenEditTaskDialog -> openEditDialog(intent.task)
             TaskListContract.Intent.DismissTaskDialog -> updateState { copy(editor = null) }
-            is TaskListContract.Intent.EditorTitleChanged -> updateEditor {
-                copy(title = intent.value, validationError = null)
-            }
+            is TaskListContract.Intent.EditorTitleChanged ->
+                updateEditor {
+                    copy(title = intent.value, validationError = null)
+                }
             is TaskListContract.Intent.EditorDescriptionChanged -> updateEditor { copy(description = intent.value) }
             is TaskListContract.Intent.EditorStatusChanged -> updateEditor { copy(status = intent.status) }
             is TaskListContract.Intent.EditorPriorityChanged -> updateEditor { copy(priority = intent.priority) }
@@ -136,15 +139,16 @@ class TaskListViewModel @Inject constructor(
     private fun openEditDialog(task: Task) {
         updateState {
             copy(
-                editor = TaskEditorState(
-                    editingTaskId = task.id,
-                    title = task.title,
-                    description = task.description,
-                    status = task.status,
-                    priority = task.priority,
-                    assigneeId = task.assigneeId,
-                    createdAtEpochMillis = task.createdAtEpochMillis,
-                ),
+                editor =
+                    TaskEditorState(
+                        editingTaskId = task.id,
+                        title = task.title,
+                        description = task.description,
+                        status = task.status,
+                        priority = task.priority,
+                        assigneeId = task.assigneeId,
+                        createdAtEpochMillis = task.createdAtEpochMillis,
+                    ),
             )
         }
     }
@@ -194,17 +198,18 @@ class TaskListViewModel @Inject constructor(
         val form = currentState.editor ?: return
         viewModelScope.launch {
             updateEditor { copy(isSaving = true, validationError = null) }
-            val result = saveTask(
-                Task(
-                    id = form.editingTaskId,
-                    title = form.title,
-                    description = form.description,
-                    status = form.status,
-                    priority = form.priority,
-                    assigneeId = form.assigneeId,
-                    createdAtEpochMillis = form.createdAtEpochMillis,
-                ),
-            )
+            val result =
+                saveTask(
+                    Task(
+                        id = form.editingTaskId,
+                        title = form.title,
+                        description = form.description,
+                        status = form.status,
+                        priority = form.priority,
+                        assigneeId = form.assigneeId,
+                        createdAtEpochMillis = form.createdAtEpochMillis,
+                    ),
+                )
             result
                 .onSuccess {
                     val label = if (form.isEditing) "Task updated." else "Task created."

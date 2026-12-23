@@ -16,16 +16,16 @@ import org.junit.Rule
 import org.junit.Test
 
 class UserListViewModelTest {
-    @get:Rule
-    val mainDispatcherRule = MainDispatcherRule()
+    @get:Rule val mainDispatcherRule = MainDispatcherRule()
 
     private fun createViewModel(
         userRepo: FakeUserRepository = FakeUserRepository(TestFixtures.sampleUsers),
-    ): UserListViewModel = UserListViewModel(
-        observeUsers = ObserveUsersUseCase(userRepo),
-        saveUser = SaveUserUseCase(userRepo, FakeTimeProvider()),
-        toggleUserFavorite = ToggleUserFavoriteUseCase(userRepo),
-    )
+    ): UserListViewModel =
+        UserListViewModel(
+            observeUsers = ObserveUsersUseCase(userRepo),
+            saveUser = SaveUserUseCase(userRepo, FakeTimeProvider()),
+            toggleUserFavorite = ToggleUserFavoriteUseCase(userRepo),
+        )
 
     @Test
     fun `filtering by role, query, and favorites narrows displayed users`() = runTest {
@@ -71,9 +71,10 @@ class UserListViewModelTest {
             viewModel.onIntent(UserListContract.Intent.EditorBioChanged("Release lead"))
             viewModel.onIntent(UserListContract.Intent.SaveNewUser)
 
-            assertThat(awaitItem()).isEqualTo(
-                UserListContract.Effect.ShowMessage("Jordan Lee added to team."),
-            )
+            assertThat(awaitItem())
+                .isEqualTo(
+                    UserListContract.Effect.ShowMessage("Jordan Lee added to team."),
+                )
             cancelAndIgnoreRemainingEvents()
         }
 
@@ -88,9 +89,10 @@ class UserListViewModelTest {
 
         viewModel.effects.test {
             viewModel.onIntent(UserListContract.Intent.UserClicked(TestFixtures.amina.id))
-            assertThat(awaitItem()).isEqualTo(
-                UserListContract.Effect.NavigateToUserDetail(TestFixtures.amina.id),
-            )
+            assertThat(awaitItem())
+                .isEqualTo(
+                    UserListContract.Effect.NavigateToUserDetail(TestFixtures.amina.id),
+                )
             cancelAndIgnoreRemainingEvents()
         }
     }

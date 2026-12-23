@@ -48,10 +48,7 @@ import info.firozansari.cleanarchitecture.core.model.TaskStatus
 @Composable
 fun UserAvatar(initials: String, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     Box(
-        modifier = modifier
-            .size(size)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primaryContainer),
+        modifier = modifier.size(size).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -66,11 +63,12 @@ fun UserAvatar(initials: String, modifier: Modifier = Modifier, size: Dp = 44.dp
 /** Compact colored badge displaying a [TaskStatus]. */
 @Composable
 fun TaskStatusBadge(status: TaskStatus, modifier: Modifier = Modifier) {
-    val accent = when (status) {
-        TaskStatus.TODO -> StatusColors.Todo
-        TaskStatus.IN_PROGRESS -> StatusColors.InProgress
-        TaskStatus.DONE -> StatusColors.Done
-    }
+    val accent =
+        when (status) {
+            TaskStatus.TODO -> StatusColors.Todo
+            TaskStatus.IN_PROGRESS -> StatusColors.InProgress
+            TaskStatus.DONE -> StatusColors.Done
+        }
 
     Surface(
         modifier = modifier,
@@ -89,11 +87,12 @@ fun TaskStatusBadge(status: TaskStatus, modifier: Modifier = Modifier) {
 /** Compact colored badge displaying a [TaskPriority]. */
 @Composable
 fun TaskPriorityBadge(priority: TaskPriority, modifier: Modifier = Modifier) {
-    val (container, content) = when (priority) {
-        TaskPriority.HIGH -> StatusColors.HighPriorityContainer to StatusColors.HighPriority
-        TaskPriority.MEDIUM -> StatusColors.MediumPriorityContainer to StatusColors.MediumPriority
-        TaskPriority.LOW -> StatusColors.LowPriorityContainer to StatusColors.LowPriority
-    }
+    val (container, content) =
+        when (priority) {
+            TaskPriority.HIGH -> StatusColors.HighPriorityContainer to StatusColors.HighPriority
+            TaskPriority.MEDIUM -> StatusColors.MediumPriorityContainer to StatusColors.MediumPriority
+            TaskPriority.LOW -> StatusColors.LowPriorityContainer to StatusColors.LowPriority
+        }
 
     Surface(
         modifier = modifier,
@@ -234,9 +233,7 @@ fun EmptyStateView(
     onActionClick: (() -> Unit)? = null,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(32.dp),
+        modifier = modifier.fillMaxWidth().padding(32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -272,9 +269,7 @@ fun EmptyStateView(
 @Composable
 fun ErrorStateView(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
+        modifier = modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

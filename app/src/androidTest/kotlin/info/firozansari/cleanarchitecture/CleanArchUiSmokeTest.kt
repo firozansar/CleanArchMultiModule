@@ -9,8 +9,7 @@ import org.junit.Rule
 import org.junit.Test
 
 class CleanArchUiSmokeTest {
-    @get:Rule
-    val composeRule = createComposeRule()
+    @get:Rule val composeRule = createComposeRule()
 
     @Test
     fun metricCardDisplaysTitleValueAndSubtitle() {

@@ -19,20 +19,20 @@ import org.junit.Rule
 import org.junit.Test
 
 class UserDetailViewModelTest {
-    @get:Rule
-    val mainDispatcherRule = MainDispatcherRule()
+    @get:Rule val mainDispatcherRule = MainDispatcherRule()
 
     private fun createViewModel(
         userId: Long = TestFixtures.amina.id,
         userRepo: FakeUserRepository = FakeUserRepository(TestFixtures.sampleUsers),
         taskRepo: FakeTaskRepository = FakeTaskRepository(TestFixtures.sampleTasks),
-    ): UserDetailViewModel = UserDetailViewModel(
-        savedStateHandle = SavedStateHandle(mapOf(UserDetailViewModel.ARG_USER_ID to userId)),
-        observeUserDetail = ObserveUserDetailUseCase(userRepo, taskRepo),
-        toggleUserFavorite = ToggleUserFavoriteUseCase(userRepo),
-        deleteUser = DeleteUserUseCase(userRepo),
-        updateTaskStatus = UpdateTaskStatusUseCase(taskRepo, FakeTimeProvider()),
-    )
+    ): UserDetailViewModel =
+        UserDetailViewModel(
+            savedStateHandle = SavedStateHandle(mapOf(UserDetailViewModel.ARG_USER_ID to userId)),
+            observeUserDetail = ObserveUserDetailUseCase(userRepo, taskRepo),
+            toggleUserFavorite = ToggleUserFavoriteUseCase(userRepo),
+            deleteUser = DeleteUserUseCase(userRepo),
+            updateTaskStatus = UpdateTaskStatusUseCase(taskRepo, FakeTimeProvider()),
+        )
 
     @Test
     fun `loads user profile with assigned tasks and toggles favorite`() = runTest {
@@ -62,9 +62,10 @@ class UserDetailViewModelTest {
                     currentStatus = TaskStatus.TODO,
                 ),
             )
-            assertThat(awaitItem()).isEqualTo(
-                UserDetailContract.Effect.ShowMessage("Task moved to In Progress"),
-            )
+            assertThat(awaitItem())
+                .isEqualTo(
+                    UserDetailContract.Effect.ShowMessage("Task moved to In Progress"),
+                )
             cancelAndIgnoreRemainingEvents()
         }
     }

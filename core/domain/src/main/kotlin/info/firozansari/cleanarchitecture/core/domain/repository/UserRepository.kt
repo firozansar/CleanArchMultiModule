@@ -4,9 +4,7 @@ import info.firozansari.cleanarchitecture.core.common.AppResult
 import info.firozansari.cleanarchitecture.core.model.User
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Domain boundary for reading and mutating workspace team members.
- */
+/** Domain boundary for reading and mutating workspace team members. */
 public interface UserRepository {
     /** Emits the complete list of team members whenever local persistence changes. */
     public fun observeUsers(): Flow<List<User>>

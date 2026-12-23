@@ -13,9 +13,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
-/**
- * Filter criteria applied by [ObserveTasksUseCase].
- */
+/** Filter criteria applied by [ObserveTasksUseCase]. */
 public data class TaskFilter(
     public val query: String = "",
     public val status: TaskStatus? = null,
@@ -24,49 +22,53 @@ public data class TaskFilter(
 )
 
 /**
- * Observes tasks enriched with their assigned [info.firozansari.cleanarchitecture.core.model.User],
- * applying [TaskFilter] and ordering active, higher-priority tasks first.
+ * Observes tasks enriched with their assigned [info.firozansari.cleanarchitecture.core.model.User], applying
+ * [TaskFilter] and ordering active, higher-priority tasks first.
  */
-public class ObserveTasksUseCase @Inject constructor(
+public class ObserveTasksUseCase
+@Inject
+constructor(
     private val taskRepository: TaskRepository,
     private val userRepository: UserRepository,
 ) {
-    public operator fun invoke(filter: TaskFilter = TaskFilter()): Flow<List<TaskWithAssignee>> = combine(
-        taskRepository.observeTasks(),
-        userRepository.observeUsers(),
-    ) { tasks, users ->
-        val usersById = users.associateBy { it.id }
-        val normalizedQuery = filter.query.trim().lowercase()
+    public operator fun invoke(filter: TaskFilter = TaskFilter()): Flow<List<TaskWithAssignee>> =
+        combine(
+            taskRepository.observeTasks(),
+            userRepository.observeUsers(),
+        ) { tasks, users ->
+            val usersById = users.associateBy { it.id }
+            val normalizedQuery = filter.query.trim().lowercase()
 
-        tasks
-            .filter { task ->
-                val matchesQuery = normalizedQuery.isEmpty() ||
-                    task.title.lowercase().contains(normalizedQuery) ||
-                    task.description.lowercase().contains(normalizedQuery)
-                val matchesStatus = filter.status == null || task.status == filter.status
-                val matchesPriority = filter.priority == null || task.priority == filter.priority
-                val matchesAssignee = filter.assigneeId == null || task.assigneeId == filter.assigneeId
-                matchesQuery && matchesStatus && matchesPriority && matchesAssignee
-            }
-            .sortedWith(
-                compareBy<Task> { it.status == TaskStatus.DONE }
-                    .thenBy { it.status.ordinal }
-                    .thenByDescending { it.priority.sortWeight }
-                    .thenByDescending { it.updatedAtEpochMillis },
-            )
-            .map { task ->
-                TaskWithAssignee(
-                    task = task,
-                    assignee = task.assigneeId?.let(usersById::get),
+            tasks
+                .filter { task ->
+                    val matchesQuery =
+                        normalizedQuery.isEmpty() ||
+                            task.title.lowercase().contains(normalizedQuery) ||
+                            task.description.lowercase().contains(normalizedQuery)
+                    val matchesStatus = filter.status == null || task.status == filter.status
+                    val matchesPriority = filter.priority == null || task.priority == filter.priority
+                    val matchesAssignee = filter.assigneeId == null || task.assigneeId == filter.assigneeId
+                    matchesQuery && matchesStatus && matchesPriority && matchesAssignee
+                }
+                .sortedWith(
+                    compareBy<Task> { it.status == TaskStatus.DONE }
+                        .thenBy { it.status.ordinal }
+                        .thenByDescending { it.priority.sortWeight }
+                        .thenByDescending { it.updatedAtEpochMillis },
                 )
-            }
-    }
+                .map { task ->
+                    TaskWithAssignee(
+                        task = task,
+                        assignee = task.assigneeId?.let(usersById::get),
+                    )
+                }
+        }
 }
 
-/**
- * Validates and persists a new or edited [Task], updating audit timestamps automatically.
- */
-public class SaveTaskUseCase @Inject constructor(
+/** Validates and persists a new or edited [Task], updating audit timestamps automatically. */
+public class SaveTaskUseCase
+@Inject
+constructor(
     private val taskRepository: TaskRepository,
     private val timeProvider: TimeProvider,
 ) {
@@ -79,12 +81,13 @@ public class SaveTaskUseCase @Inject constructor(
         }
 
         val now = timeProvider.nowEpochMillis()
-        val sanitizedTask = task.copy(
-            title = trimmedTitle,
-            description = task.description.trim(),
-            createdAtEpochMillis = if (task.createdAtEpochMillis == 0L) now else task.createdAtEpochMillis,
-            updatedAtEpochMillis = now,
-        )
+        val sanitizedTask =
+            task.copy(
+                title = trimmedTitle,
+                description = task.description.trim(),
+                createdAtEpochMillis = if (task.createdAtEpochMillis == 0L) now else task.createdAtEpochMillis,
+                updatedAtEpochMillis = now,
+            )
         return taskRepository.upsertTask(sanitizedTask)
     }
 
@@ -93,10 +96,10 @@ public class SaveTaskUseCase @Inject constructor(
     }
 }
 
-/**
- * Transitions a task to a new [TaskStatus] and stamps the update time.
- */
-public class UpdateTaskStatusUseCase @Inject constructor(
+/** Transitions a task to a new [TaskStatus] and stamps the update time. */
+public class UpdateTaskStatusUseCase
+@Inject
+constructor(
     private val taskRepository: TaskRepository,
     private val timeProvider: TimeProvider,
 ) {
@@ -108,9 +111,7 @@ public class UpdateTaskStatusUseCase @Inject constructor(
         )
 }
 
-/**
- * Deletes a task by [taskId].
- */
+/** Deletes a task by [taskId]. */
 public class DeleteTaskUseCase @Inject constructor(private val taskRepository: TaskRepository) {
     public suspend operator fun invoke(taskId: Long): AppResult<Unit> = taskRepository.deleteTask(taskId)
 }

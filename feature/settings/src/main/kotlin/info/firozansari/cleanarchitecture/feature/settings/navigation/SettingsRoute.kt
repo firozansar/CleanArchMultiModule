@@ -6,8 +6,7 @@ import info.firozansari.cleanarchitecture.feature.settings.SettingsRouteScreen
 import kotlinx.serialization.Serializable
 
 /** Type-safe navigation destination for the Settings tab. */
-@Serializable
-data object SettingsRoute
+@Serializable data object SettingsRoute
 
 /** Registers the Settings destination inside the application navigation graph. */
 fun NavGraphBuilder.settingsScreen() {

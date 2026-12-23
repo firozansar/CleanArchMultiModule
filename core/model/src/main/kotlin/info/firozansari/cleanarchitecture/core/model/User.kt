@@ -1,8 +1,6 @@
 package info.firozansari.cleanarchitecture.core.model
 
-/**
- * Functional role of a team member within the workspace.
- */
+/** Functional role of a team member within the workspace. */
 public enum class UserRole(public val displayName: String) {
     ENGINEERING("Engineering"),
     DESIGN("Design"),
@@ -11,9 +9,7 @@ public enum class UserRole(public val displayName: String) {
     OPERATIONS("Operations"),
 }
 
-/**
- * Core domain entity representing a team member.
- */
+/** Core domain entity representing a team member. */
 public data class User(
     public val id: Long = 0L,
     public val fullName: String,
@@ -25,11 +21,12 @@ public data class User(
 ) {
     /** Two-letter initials derived from [fullName] for avatar placeholders. */
     public val initials: String
-        get() = fullName
-            .trim()
-            .split(" ")
-            .filter { it.isNotBlank() }
-            .take(2)
-            .joinToString(separator = "") { part -> part.first().uppercaseChar().toString() }
-            .ifEmpty { "?" }
+        get() =
+            fullName
+                .trim()
+                .split(" ")
+                .filter { it.isNotBlank() }
+                .take(2)
+                .joinToString(separator = "") { part -> part.first().uppercaseChar().toString() }
+                .ifEmpty { "?" }
 }

@@ -8,12 +8,10 @@ import info.firozansari.cleanarchitecture.feature.users.list.UserListRouteScreen
 import kotlinx.serialization.Serializable
 
 /** Type-safe navigation destination for the Team Directory tab. */
-@Serializable
-data object UserListRoute
+@Serializable data object UserListRoute
 
 /** Type-safe navigation destination for viewing a specific team member's profile. */
-@Serializable
-data class UserDetailRoute(val userId: Long)
+@Serializable data class UserDetailRoute(val userId: Long)
 
 /** Navigates to [UserDetailRoute] for [userId]. */
 fun NavController.navigateToUserDetail(userId: Long) {

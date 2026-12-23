@@ -5,9 +5,7 @@ import info.firozansari.cleanarchitecture.core.model.ThemeMode
 import info.firozansari.cleanarchitecture.core.model.UserPreferences
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Domain boundary for persisted application preferences.
- */
+/** Domain boundary for persisted application preferences. */
 public interface PreferencesRepository {
     /** Emits the latest [UserPreferences] whenever a setting changes. */
     public fun observePreferences(): Flow<UserPreferences>

@@ -16,21 +16,22 @@ import info.firozansari.cleanarchitecture.feature.users.navigation.UserDetailRou
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
-/**
- * MVI ViewModel managing a single team member's profile and assigned tasks.
- */
+/** MVI ViewModel managing a single team member's profile and assigned tasks. */
 @HiltViewModel
-class UserDetailViewModel @Inject constructor(
+class UserDetailViewModel
+@Inject
+constructor(
     savedStateHandle: SavedStateHandle,
     private val observeUserDetail: ObserveUserDetailUseCase,
     private val toggleUserFavorite: ToggleUserFavoriteUseCase,
     private val deleteUser: DeleteUserUseCase,
     private val updateTaskStatus: UpdateTaskStatusUseCase,
-) : MviViewModel<UserDetailContract.State, UserDetailContract.Intent, UserDetailContract.Effect>(
-    initialState = UserDetailContract.State(),
-) {
-    private val userId: Long = savedStateHandle.get<Long>(ARG_USER_ID)
-        ?: savedStateHandle.toRoute<UserDetailRoute>().userId
+) :
+    MviViewModel<UserDetailContract.State, UserDetailContract.Intent, UserDetailContract.Effect>(
+        initialState = UserDetailContract.State(),
+    ) {
+    private val userId: Long =
+        savedStateHandle.get<Long>(ARG_USER_ID) ?: savedStateHandle.toRoute<UserDetailRoute>().userId
 
     companion object {
         internal const val ARG_USER_ID = "userId"
@@ -65,11 +66,12 @@ class UserDetailViewModel @Inject constructor(
         val currentUser = currentState.detail?.user ?: return
         viewModelScope.launch {
             toggleUserFavorite(
-                userId = currentUser.id,
-                isFavorite = !currentUser.isFavorite,
-            ).onFailure { error ->
-                emitEffect(UserDetailContract.Effect.ShowMessage(error.message))
-            }
+                    userId = currentUser.id,
+                    isFavorite = !currentUser.isFavorite,
+                )
+                .onFailure { error ->
+                    emitEffect(UserDetailContract.Effect.ShowMessage(error.message))
+                }
         }
     }
 

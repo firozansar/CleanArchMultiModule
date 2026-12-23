@@ -5,9 +5,7 @@ import info.firozansari.cleanarchitecture.core.model.Task
 import info.firozansari.cleanarchitecture.core.model.TaskStatus
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Domain boundary for reading and mutating workspace tasks.
- */
+/** Domain boundary for reading and mutating workspace tasks. */
 public interface TaskRepository {
     /** Emits all workspace tasks whenever local persistence changes. */
     public fun observeTasks(): Flow<List<Task>>

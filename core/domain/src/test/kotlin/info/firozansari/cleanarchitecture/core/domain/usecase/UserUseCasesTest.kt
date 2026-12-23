@@ -21,11 +21,13 @@ class UserUseCasesTest {
         val useCase = ObserveUsersUseCase(repo)
 
         val all = useCase().first()
-        assertThat(all.map { it.fullName }).containsExactly(
-            "Amina Patel",
-            "Sofia Rodriguez",
-            "Marcus Chen",
-        ).inOrder()
+        assertThat(all.map { it.fullName })
+            .containsExactly(
+                "Amina Patel",
+                "Sofia Rodriguez",
+                "Marcus Chen",
+            )
+            .inOrder()
 
         val designers = useCase(role = UserRole.DESIGN).first()
         assertThat(designers).containsExactly(TestFixtures.marcus)
@@ -43,10 +45,12 @@ class UserUseCasesTest {
         val detail = useCase(TestFixtures.amina.id).first()
         assertThat(detail).isNotNull()
         assertThat(detail?.user).isEqualTo(TestFixtures.amina)
-        assertThat(detail?.assignedTasks).containsExactly(
-            TestFixtures.highPriorityTodo,
-            TestFixtures.doneLow,
-        ).inOrder()
+        assertThat(detail?.assignedTasks)
+            .containsExactly(
+                TestFixtures.highPriorityTodo,
+                TestFixtures.doneLow,
+            )
+            .inOrder()
 
         assertThat(useCase(999L).first()).isNull()
     }
@@ -56,15 +60,17 @@ class UserUseCasesTest {
         val repo = FakeUserRepository()
         val useCase = SaveUserUseCase(repo, FakeTimeProvider())
 
-        val shortNameResult = useCase(
-            User(fullName = "A", email = "a@cleanarch.dev", role = UserRole.ENGINEERING),
-        )
+        val shortNameResult =
+            useCase(
+                User(fullName = "A", email = "a@cleanarch.dev", role = UserRole.ENGINEERING),
+            )
         assertThat(shortNameResult).isInstanceOf(AppResult.Failure::class.java)
         assertThat(shortNameResult.errorOrNull()).isInstanceOf(AppError.Validation::class.java)
 
-        val badEmailResult = useCase(
-            User(fullName = "Alex Kim", email = "not-an-email", role = UserRole.ENGINEERING),
-        )
+        val badEmailResult =
+            useCase(
+                User(fullName = "Alex Kim", email = "not-an-email", role = UserRole.ENGINEERING),
+            )
         assertThat(badEmailResult).isInstanceOf(AppResult.Failure::class.java)
         assertThat(badEmailResult.errorOrNull()).isInstanceOf(AppError.Validation::class.java)
     }
@@ -75,14 +81,15 @@ class UserUseCasesTest {
         val time = FakeTimeProvider(currentTimeMillis = 9_999L)
         val useCase = SaveUserUseCase(repo, time)
 
-        val saved = useCase(
-            User(
-                fullName = "  Alex Kim ",
-                email = " alex@cleanarch.dev ",
-                role = UserRole.QA,
-                bio = "  Test automation  ",
-            ),
-        )
+        val saved =
+            useCase(
+                User(
+                    fullName = "  Alex Kim ",
+                    email = " alex@cleanarch.dev ",
+                    role = UserRole.QA,
+                    bio = "  Test automation  ",
+                ),
+            )
 
         assertThat(saved).isInstanceOf(AppResult.Success::class.java)
         val stored = repo.observeUsers().first().single()

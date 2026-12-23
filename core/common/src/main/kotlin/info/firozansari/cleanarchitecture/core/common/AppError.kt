@@ -3,8 +3,8 @@ package info.firozansari.cleanarchitecture.core.common
 /**
  * Domain-friendly error hierarchy used across Clean Architecture layers.
  *
- * Wrapping failures in a typed hierarchy prevents low-level database or I/O exceptions
- * from leaking directly into feature presentation code.
+ * Wrapping failures in a typed hierarchy prevents low-level database or I/O exceptions from leaking directly into
+ * feature presentation code.
  */
 public sealed interface AppError {
     /** Human-readable description suitable for logging or fallback UI messaging. */

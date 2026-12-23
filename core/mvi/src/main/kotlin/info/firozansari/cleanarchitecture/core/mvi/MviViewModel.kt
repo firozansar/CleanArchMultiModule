@@ -11,19 +11,15 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Marker interface for an immutable UI state snapshot rendered by a Compose screen.
- */
+/** Marker interface for an immutable UI state snapshot rendered by a Compose screen. */
 public interface UiState
 
-/**
- * Marker interface for user actions or lifecycle triggers dispatched from the UI to a ViewModel.
- */
+/** Marker interface for user actions or lifecycle triggers dispatched from the UI to a ViewModel. */
 public interface UiIntent
 
 /**
- * Marker interface for one-off side effects (e.g., navigation, snackbars, dialogs)
- * that should be consumed exactly once by the UI.
+ * Marker interface for one-off side effects (e.g., navigation, snackbars, dialogs) that should be consumed exactly once
+ * by the UI.
  */
 public interface UiEffect
 
@@ -55,21 +51,15 @@ public abstract class MviViewModel<S : UiState, I : UiIntent, E : UiEffect>(init
     protected val currentState: S
         get() = _state.value
 
-    /**
-     * Single entry point for all user interactions and UI events.
-     */
+    /** Single entry point for all user interactions and UI events. */
     public abstract fun onIntent(intent: I)
 
-    /**
-     * Atomically reduces the current [UiState] to a new immutable state.
-     */
+    /** Atomically reduces the current [UiState] to a new immutable state. */
     protected fun updateState(reducer: S.() -> S) {
         _state.update(reducer)
     }
 
-    /**
-     * Emits a one-off [UiEffect] on [viewModelScope].
-     */
+    /** Emits a one-off [UiEffect] on [viewModelScope]. */
     protected fun emitEffect(effect: E) {
         viewModelScope.launch {
             _effects.send(effect)

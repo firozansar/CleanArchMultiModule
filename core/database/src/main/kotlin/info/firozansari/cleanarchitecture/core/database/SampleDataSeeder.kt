@@ -10,17 +10,15 @@ import info.firozansari.cleanarchitecture.core.model.UserRole
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Populates [CleanArchDatabase] with realistic showcase team members and tasks.
- */
+/** Populates [CleanArchDatabase] with realistic showcase team members and tasks. */
 @Singleton
-class SampleDataSeeder @Inject constructor(
+class SampleDataSeeder
+@Inject
+constructor(
     private val database: CleanArchDatabase,
     private val timeProvider: TimeProvider,
 ) {
-    /**
-     * Seeds sample data only when the `users` table is currently empty.
-     */
+    /** Seeds sample data only when the `users` table is currently empty. */
     suspend fun seedIfEmpty() {
         database.withTransaction {
             if (database.userDao().count() == 0) {
@@ -29,9 +27,7 @@ class SampleDataSeeder @Inject constructor(
         }
     }
 
-    /**
-     * Clears all tables and inserts a fresh set of sample records atomically.
-     */
+    /** Clears all tables and inserts a fresh set of sample records atomically. */
     suspend fun resetAndSeed() {
         database.withTransaction {
             database.taskDao().deleteAll()
@@ -46,48 +42,49 @@ class SampleDataSeeder @Inject constructor(
         database.taskDao().upsertAll(buildSampleTasks(now, userIds))
     }
 
-    private fun buildSampleUsers(now: Long): List<UserEntity> = listOf(
-        UserEntity(
-            fullName = "Amina Patel",
-            email = "amina.patel@cleanarch.dev",
-            role = UserRole.ENGINEERING,
-            bio = "Staff Android engineer focusing on modular build performance and Compose UI.",
-            isFavorite = true,
-            createdAtEpochMillis = now - FOUR_DAYS_MS,
-        ),
-        UserEntity(
-            fullName = "Marcus Chen",
-            email = "marcus.chen@cleanarch.dev",
-            role = UserRole.DESIGN,
-            bio = "Design systems lead crafting Material 3 tokens and accessible components.",
-            isFavorite = true,
-            createdAtEpochMillis = now - THREE_DAYS_MS,
-        ),
-        UserEntity(
-            fullName = "Sofia Rodriguez",
-            email = "sofia.rodriguez@cleanarch.dev",
-            role = UserRole.PRODUCT,
-            bio = "Product manager coordinating quarterly roadmap and mobile analytics.",
-            isFavorite = false,
-            createdAtEpochMillis = now - TWO_DAYS_MS,
-        ),
-        UserEntity(
-            fullName = "Liam O'Connor",
-            email = "liam.oconnor@cleanarch.dev",
-            role = UserRole.QA,
-            bio = "Quality engineer maintaining deterministic UI test suites and CI gates.",
-            isFavorite = false,
-            createdAtEpochMillis = now - ONE_DAY_MS,
-        ),
-        UserEntity(
-            fullName = "Nadia Al-Mansoor",
-            email = "nadia.almansoor@cleanarch.dev",
-            role = UserRole.OPERATIONS,
-            bio = "Release & DevOps engineer overseeing Play Console rollouts and metrics.",
-            isFavorite = true,
-            createdAtEpochMillis = now - HALF_DAY_MS,
-        ),
-    )
+    private fun buildSampleUsers(now: Long): List<UserEntity> =
+        listOf(
+            UserEntity(
+                fullName = "Amina Patel",
+                email = "amina.patel@cleanarch.dev",
+                role = UserRole.ENGINEERING,
+                bio = "Staff Android engineer focusing on modular build performance and Compose UI.",
+                isFavorite = true,
+                createdAtEpochMillis = now - FOUR_DAYS_MS,
+            ),
+            UserEntity(
+                fullName = "Marcus Chen",
+                email = "marcus.chen@cleanarch.dev",
+                role = UserRole.DESIGN,
+                bio = "Design systems lead crafting Material 3 tokens and accessible components.",
+                isFavorite = true,
+                createdAtEpochMillis = now - THREE_DAYS_MS,
+            ),
+            UserEntity(
+                fullName = "Sofia Rodriguez",
+                email = "sofia.rodriguez@cleanarch.dev",
+                role = UserRole.PRODUCT,
+                bio = "Product manager coordinating quarterly roadmap and mobile analytics.",
+                isFavorite = false,
+                createdAtEpochMillis = now - TWO_DAYS_MS,
+            ),
+            UserEntity(
+                fullName = "Liam O'Connor",
+                email = "liam.oconnor@cleanarch.dev",
+                role = UserRole.QA,
+                bio = "Quality engineer maintaining deterministic UI test suites and CI gates.",
+                isFavorite = false,
+                createdAtEpochMillis = now - ONE_DAY_MS,
+            ),
+            UserEntity(
+                fullName = "Nadia Al-Mansoor",
+                email = "nadia.almansoor@cleanarch.dev",
+                role = UserRole.OPERATIONS,
+                bio = "Release & DevOps engineer overseeing Play Console rollouts and metrics.",
+                isFavorite = true,
+                createdAtEpochMillis = now - HALF_DAY_MS,
+            ),
+        )
 
     private fun buildSampleTasks(now: Long, userIds: List<Long>): List<TaskEntity> {
         val aminaId = userIds.getOrNull(0)

@@ -64,9 +64,7 @@ import info.firozansari.cleanarchitecture.core.model.TaskStatus
 import info.firozansari.cleanarchitecture.core.model.TaskWithAssignee
 import info.firozansari.cleanarchitecture.core.model.User
 
-/**
- * Stateful route composable connecting [TaskListViewModel] to [TaskListScreen].
- */
+/** Stateful route composable connecting [TaskListViewModel] to [TaskListScreen]. */
 @Composable
 fun TaskListRouteScreen(onNavigateToUserDetail: (Long) -> Unit, viewModel: TaskListViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -78,11 +76,12 @@ fun TaskListRouteScreen(onNavigateToUserDetail: (Long) -> Unit, viewModel: TaskL
                 is TaskListContract.Effect.NavigateToUserDetail -> onNavigateToUserDetail(effect.userId)
                 is TaskListContract.Effect.ShowMessage -> snackbarHostState.showSnackbar(effect.message)
                 is TaskListContract.Effect.ShowUndoDelete -> {
-                    val result = snackbarHostState.showSnackbar(
-                        message = "Deleted \"${effect.deletedTask.title}\"",
-                        actionLabel = "Undo",
-                        duration = SnackbarDuration.Short,
-                    )
+                    val result =
+                        snackbarHostState.showSnackbar(
+                            message = "Deleted \"${effect.deletedTask.title}\"",
+                            actionLabel = "Undo",
+                            duration = SnackbarDuration.Short,
+                        )
                     if (result == SnackbarResult.ActionPerformed) {
                         viewModel.onIntent(TaskListContract.Intent.UndoDeleteTask(effect.deletedTask))
                     }
@@ -98,9 +97,7 @@ fun TaskListRouteScreen(onNavigateToUserDetail: (Long) -> Unit, viewModel: TaskL
     )
 }
 
-/**
- * Stateless Task Board screen composable.
- */
+/** Stateless Task Board screen composable. */
 @Composable
 fun TaskListScreen(
     state: TaskListContract.State,
@@ -125,9 +122,7 @@ fun TaskListScreen(
         },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
         ) {
             AppSearchBar(
                 query = state.query,
@@ -145,42 +140,44 @@ fun TaskListScreen(
 
             when {
                 state.isLoading -> LoadingStateView(message = "Loading tasks...")
-                state.tasks.isEmpty() -> EmptyStateView(
-                    icon = Icons.Default.TaskAlt,
-                    title = "No matching tasks",
-                    description = "Clear filters or create a new task to get started.",
-                    actionLabel = "Create Task",
-                    onActionClick = { onIntent(TaskListContract.Intent.OpenCreateTaskDialog) },
-                )
+                state.tasks.isEmpty() ->
+                    EmptyStateView(
+                        icon = Icons.Default.TaskAlt,
+                        title = "No matching tasks",
+                        description = "Clear filters or create a new task to get started.",
+                        actionLabel = "Create Task",
+                        onActionClick = { onIntent(TaskListContract.Intent.OpenCreateTaskDialog) },
+                    )
 
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    items(
-                        items = state.tasks,
-                        key = { it.task.id },
-                    ) { item ->
-                        TaskItemCard(
-                            item = item,
-                            compact = state.compactCards,
-                            onEdit = { onIntent(TaskListContract.Intent.OpenEditTaskDialog(item.task)) },
-                            onCycleStatus = {
-                                onIntent(
-                                    TaskListContract.Intent.CycleTaskStatus(
-                                        taskId = item.task.id,
-                                        currentStatus = item.task.status,
-                                    ),
-                                )
-                            },
-                            onDelete = { onIntent(TaskListContract.Intent.DeleteTask(item.task)) },
-                            onAssigneeClick = { userId ->
-                                onIntent(TaskListContract.Intent.AssigneeClicked(userId))
-                            },
-                        )
+                else ->
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(
+                            items = state.tasks,
+                            key = { it.task.id },
+                        ) { item ->
+                            TaskItemCard(
+                                item = item,
+                                compact = state.compactCards,
+                                onEdit = { onIntent(TaskListContract.Intent.OpenEditTaskDialog(item.task)) },
+                                onCycleStatus = {
+                                    onIntent(
+                                        TaskListContract.Intent.CycleTaskStatus(
+                                            taskId = item.task.id,
+                                            currentStatus = item.task.status,
+                                        ),
+                                    )
+                                },
+                                onDelete = { onIntent(TaskListContract.Intent.DeleteTask(item.task)) },
+                                onAssigneeClick = { userId ->
+                                    onIntent(TaskListContract.Intent.AssigneeClicked(userId))
+                                },
+                            )
+                        }
                     }
-                }
             }
         }
     }
@@ -232,9 +229,7 @@ private fun TaskItemCard(
     onAssigneeClick: (Long) -> Unit,
 ) {
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onEdit),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onEdit),
         shape = RoundedCornerShape(14.dp),
     ) {
         Column(
@@ -402,21 +397,24 @@ private fun TaskEditorDialog(
 private fun TaskListScreenPreview() {
     CleanArchTheme {
         TaskListScreen(
-            state = TaskListContract.State(
-                isLoading = false,
-                tasks = listOf(
-                    TaskWithAssignee(
-                        task = Task(
-                            id = 1L,
-                            title = "Audit Compose performance",
-                            description = "Inspect recomposition counts in Layout Inspector",
-                            status = TaskStatus.IN_PROGRESS,
-                            priority = TaskPriority.HIGH,
+            state =
+                TaskListContract.State(
+                    isLoading = false,
+                    tasks =
+                        listOf(
+                            TaskWithAssignee(
+                                task =
+                                    Task(
+                                        id = 1L,
+                                        title = "Audit Compose performance",
+                                        description = "Inspect recomposition counts in Layout Inspector",
+                                        status = TaskStatus.IN_PROGRESS,
+                                        priority = TaskPriority.HIGH,
+                                    ),
+                                assignee = null,
+                            ),
                         ),
-                        assignee = null,
-                    ),
                 ),
-            ),
             snackbarHostState = remember { SnackbarHostState() },
             onIntent = {},
         )

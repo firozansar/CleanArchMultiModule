@@ -11,16 +11,13 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 /**
- * Application entry point initializing Hilt dependency injection and seeding
- * the local Room database on first launch.
+ * Application entry point initializing Hilt dependency injection and seeding the local Room database on first launch.
  */
 @HiltAndroidApp
 class CleanArchApp : Application() {
-    @Inject
-    lateinit var sampleDataSeeder: SampleDataSeeder
+    @Inject lateinit var sampleDataSeeder: SampleDataSeeder
 
-    @Inject
-    lateinit var dispatchers: DispatcherProvider
+    @Inject lateinit var dispatchers: DispatcherProvider
 
     private val appScope by lazy { CoroutineScope(SupervisorJob() + dispatchers.io) }
 
@@ -36,16 +33,10 @@ class CleanArchApp : Application() {
 
     private fun enableStrictMode() {
         StrictMode.setThreadPolicy(
-            StrictMode.ThreadPolicy.Builder()
-                .detectAll()
-                .penaltyLog()
-                .build(),
+            StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build(),
         )
         StrictMode.setVmPolicy(
-            StrictMode.VmPolicy.Builder()
-                .detectAll()
-                .penaltyLog()
-                .build(),
+            StrictMode.VmPolicy.Builder().detectAll().penaltyLog().build(),
         )
     }
 }

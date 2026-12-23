@@ -53,9 +53,7 @@ import info.firozansari.cleanarchitecture.core.designsystem.theme.CleanArchTheme
 import info.firozansari.cleanarchitecture.core.model.User
 import info.firozansari.cleanarchitecture.core.model.UserRole
 
-/**
- * Stateful route composable connecting [UserListViewModel] to [UserListScreen].
- */
+/** Stateful route composable connecting [UserListViewModel] to [UserListScreen]. */
 @Composable
 fun UserListRouteScreen(onNavigateToUserDetail: (Long) -> Unit, viewModel: UserListViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -77,9 +75,7 @@ fun UserListRouteScreen(onNavigateToUserDetail: (Long) -> Unit, viewModel: UserL
     )
 }
 
-/**
- * Stateless Team Directory screen composable.
- */
+/** Stateless Team Directory screen composable. */
 @Composable
 fun UserListScreen(
     state: UserListContract.State,
@@ -104,9 +100,7 @@ fun UserListScreen(
         },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
         ) {
             AppSearchBar(
                 query = state.query,
@@ -124,37 +118,39 @@ fun UserListScreen(
 
             when {
                 state.isLoading -> LoadingStateView(message = "Loading team...")
-                state.users.isEmpty() -> EmptyStateView(
-                    icon = Icons.Default.PeopleOutline,
-                    title = "No matching team members",
-                    description = "Adjust your filters or add a new member to the workspace.",
-                    actionLabel = "Add Member",
-                    onActionClick = { onIntent(UserListContract.Intent.OpenAddUserDialog) },
-                )
+                state.users.isEmpty() ->
+                    EmptyStateView(
+                        icon = Icons.Default.PeopleOutline,
+                        title = "No matching team members",
+                        description = "Adjust your filters or add a new member to the workspace.",
+                        actionLabel = "Add Member",
+                        onActionClick = { onIntent(UserListContract.Intent.OpenAddUserDialog) },
+                    )
 
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    items(
-                        items = state.users,
-                        key = { it.id },
-                    ) { user ->
-                        UserCard(
-                            user = user,
-                            onClick = { onIntent(UserListContract.Intent.UserClicked(user.id)) },
-                            onToggleFavorite = {
-                                onIntent(
-                                    UserListContract.Intent.ToggleUserFavorite(
-                                        userId = user.id,
-                                        isFavorite = !user.isFavorite,
-                                    ),
-                                )
-                            },
-                        )
+                else ->
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(
+                            items = state.users,
+                            key = { it.id },
+                        ) { user ->
+                            UserCard(
+                                user = user,
+                                onClick = { onIntent(UserListContract.Intent.UserClicked(user.id)) },
+                                onToggleFavorite = {
+                                    onIntent(
+                                        UserListContract.Intent.ToggleUserFavorite(
+                                            userId = user.id,
+                                            isFavorite = !user.isFavorite,
+                                        ),
+                                    )
+                                },
+                            )
+                        }
                     }
-                }
             }
         }
     }
@@ -198,15 +194,11 @@ private fun UserFilterRow(
 @Composable
 private fun UserCard(user: User, onClick: () -> Unit, onToggleFavorite: () -> Unit) {
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(14.dp),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -238,11 +230,12 @@ private fun UserCard(user: User, onClick: () -> Unit, onToggleFavorite: () -> Un
                 Icon(
                     imageVector = if (user.isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
                     contentDescription = if (user.isFavorite) "Remove from favorites" else "Add to favorites",
-                    tint = if (user.isFavorite) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
+                    tint =
+                        if (user.isFavorite) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
                 )
             }
         }
@@ -318,18 +311,20 @@ private fun AddUserDialog(editor: UserEditorState, onIntent: (UserListContract.I
 private fun UserListScreenPreview() {
     CleanArchTheme {
         UserListScreen(
-            state = UserListContract.State(
-                isLoading = false,
-                users = listOf(
-                    User(
-                        id = 1L,
-                        fullName = "Amina Patel",
-                        email = "amina@cleanarch.dev",
-                        role = UserRole.ENGINEERING,
-                        isFavorite = true,
-                    ),
+            state =
+                UserListContract.State(
+                    isLoading = false,
+                    users =
+                        listOf(
+                            User(
+                                id = 1L,
+                                fullName = "Amina Patel",
+                                email = "amina@cleanarch.dev",
+                                role = UserRole.ENGINEERING,
+                                isFavorite = true,
+                            ),
+                        ),
                 ),
-            ),
             snackbarHostState = remember { SnackbarHostState() },
             onIntent = {},
         )

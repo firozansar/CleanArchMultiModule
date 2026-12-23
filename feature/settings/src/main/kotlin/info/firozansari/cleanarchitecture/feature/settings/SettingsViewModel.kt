@@ -13,18 +13,19 @@ import info.firozansari.cleanarchitecture.core.mvi.MviViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
-/**
- * MVI ViewModel managing application preferences and demo dataset resets.
- */
+/** MVI ViewModel managing application preferences and demo dataset resets. */
 @HiltViewModel
-class SettingsViewModel @Inject constructor(
+class SettingsViewModel
+@Inject
+constructor(
     private val observeUserPreferences: ObserveUserPreferencesUseCase,
     private val updateThemeMode: UpdateThemeModeUseCase,
     private val updateCompactMode: UpdateCompactModeUseCase,
     private val resetSampleData: ResetSampleDataUseCase,
-) : MviViewModel<SettingsContract.State, SettingsContract.Intent, SettingsContract.Effect>(
-    initialState = SettingsContract.State(),
-) {
+) :
+    MviViewModel<SettingsContract.State, SettingsContract.Intent, SettingsContract.Effect>(
+        initialState = SettingsContract.State(),
+    ) {
     init {
         viewModelScope.launch {
             observeUserPreferences().collect { preferences ->

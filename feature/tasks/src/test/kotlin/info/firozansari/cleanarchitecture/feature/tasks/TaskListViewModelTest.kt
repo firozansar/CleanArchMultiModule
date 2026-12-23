@@ -23,23 +23,24 @@ import org.junit.Rule
 import org.junit.Test
 
 class TaskListViewModelTest {
-    @get:Rule
-    val mainDispatcherRule = MainDispatcherRule()
+    @get:Rule val mainDispatcherRule = MainDispatcherRule()
 
     private fun createViewModel(
         taskRepo: FakeTaskRepository = FakeTaskRepository(TestFixtures.sampleTasks),
         userRepo: FakeUserRepository = FakeUserRepository(TestFixtures.sampleUsers),
-        prefsRepo: FakePreferencesRepository = FakePreferencesRepository(
-            UserPreferences(compactTaskCards = true),
-        ),
-    ): TaskListViewModel = TaskListViewModel(
-        observeTasks = ObserveTasksUseCase(taskRepo, userRepo),
-        observeUsers = ObserveUsersUseCase(userRepo),
-        observeUserPreferences = ObserveUserPreferencesUseCase(prefsRepo),
-        saveTask = SaveTaskUseCase(taskRepo, FakeTimeProvider()),
-        updateTaskStatus = UpdateTaskStatusUseCase(taskRepo, FakeTimeProvider()),
-        deleteTask = DeleteTaskUseCase(taskRepo),
-    )
+        prefsRepo: FakePreferencesRepository =
+            FakePreferencesRepository(
+                UserPreferences(compactTaskCards = true),
+            ),
+    ): TaskListViewModel =
+        TaskListViewModel(
+            observeTasks = ObserveTasksUseCase(taskRepo, userRepo),
+            observeUsers = ObserveUsersUseCase(userRepo),
+            observeUserPreferences = ObserveUserPreferencesUseCase(prefsRepo),
+            saveTask = SaveTaskUseCase(taskRepo, FakeTimeProvider()),
+            updateTaskStatus = UpdateTaskStatusUseCase(taskRepo, FakeTimeProvider()),
+            deleteTask = DeleteTaskUseCase(taskRepo),
+        )
 
     @Test
     fun `loads tasks, assignees, preferences, and supports filtering`() = runTest {
