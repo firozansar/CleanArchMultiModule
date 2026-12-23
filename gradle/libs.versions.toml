@@ -34,6 +34,7 @@ detekt = "2.0.0-alpha.7"
 spotless = "8.12.0"
 kover = "0.9.11"
 dependencyAnalysis = "3.21.0"
+androidLint = "32.5.3"
 
 # Testing
 junit = "4.13.2"
@@ -98,6 +99,8 @@ room-testing = { group = "androidx.room", name = "room-testing", version.ref = "
 
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+lint-api = { group = "com.android.tools.lint", name = "lint-api", version.ref = "androidLint" }
+lint-tests = { group = "com.android.tools.lint", name = "lint-tests", version.ref = "androidLint" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 androidx-test-core = { group = "androidx.test", name = "core-ktx", version.ref = "androidxTestCore" }

@@ -1,4 +1,4 @@
-# CleanArch Multi-Module Android Showcase
+# Clean Architecture Multi-Module Android Showcase
 
 A medium-complexity, offline-first Android reference application demonstrating **Multi-Module Clean Architecture**, **MVI (Model-View-Intent)**, **Jetpack Compose (Material 3)**, **Hilt DI**, **Room Database**, **Preferences DataStore**, **Gradle Convention Plugins (`build-logic`)**, **Kotlin Explicit API mode**, **StrictMode**, **GitHub Actions CI**, and automated **code quality & coverage gates** (**Detekt**, **Spotless + ktfmt**, **Android Lint** with baselines and `warningsAsErrors = true`, **Kover**, and **Dependency Analysis**).
 

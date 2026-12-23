@@ -10,7 +10,7 @@ android {
     defaultConfig {
         applicationId = "info.firozansari.cleanarchitecture"
         versionCode = 2
-        versionName = "2.0.0"
+        versionName = "2.0.1"
     }
 
     buildFeatures {

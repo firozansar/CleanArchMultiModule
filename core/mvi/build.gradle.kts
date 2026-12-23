@@ -15,5 +15,9 @@ dependencies {
     api(libs.androidx.lifecycle.viewmodel.ktx)
     api(libs.kotlinx.coroutines.core)
 
+    lintPublish(projects.lintChecks) {
+        isTransitive = false
+    }
+
     testImplementation(libs.bundles.unit.testing)
 }
