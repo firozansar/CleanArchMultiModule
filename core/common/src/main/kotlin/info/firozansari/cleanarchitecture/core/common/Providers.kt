@@ -8,22 +8,22 @@ import kotlinx.coroutines.Dispatchers
 /**
  * Abstraction over [CoroutineDispatcher]s to ensure deterministic, testable concurrency.
  */
-interface DispatcherProvider {
+public interface DispatcherProvider {
     /** Dispatcher optimized for blocking disk or network I/O. */
-    val io: CoroutineDispatcher
+    public val io: CoroutineDispatcher
 
     /** Dispatcher optimized for CPU-intensive computation. */
-    val default: CoroutineDispatcher
+    public val default: CoroutineDispatcher
 
     /** Dispatcher confined to the main UI thread. */
-    val main: CoroutineDispatcher
+    public val main: CoroutineDispatcher
 }
 
 /**
  * Default production implementation backed by standard Kotlin [Dispatchers].
  */
 @Singleton
-class DefaultDispatcherProvider @Inject constructor() : DispatcherProvider {
+public class DefaultDispatcherProvider @Inject constructor() : DispatcherProvider {
     override val io: CoroutineDispatcher = Dispatchers.IO
     override val default: CoroutineDispatcher = Dispatchers.Default
     override val main: CoroutineDispatcher = Dispatchers.Main
@@ -32,15 +32,15 @@ class DefaultDispatcherProvider @Inject constructor() : DispatcherProvider {
 /**
  * Abstraction over wall-clock time so domain logic and unit tests remain deterministic.
  */
-interface TimeProvider {
+public interface TimeProvider {
     /** Returns the current UTC timestamp in epoch milliseconds. */
-    fun nowEpochMillis(): Long
+    public fun nowEpochMillis(): Long
 }
 
 /**
  * Production [TimeProvider] delegating to [System.currentTimeMillis].
  */
 @Singleton
-class SystemTimeProvider @Inject constructor() : TimeProvider {
+public class SystemTimeProvider @Inject constructor() : TimeProvider {
     override fun nowEpochMillis(): Long = System.currentTimeMillis()
 }

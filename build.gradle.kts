@@ -8,8 +8,13 @@ plugins {
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.room) apply false
     alias(libs.plugins.detekt) apply false
-    alias(libs.plugins.ktlint) apply false
+    alias(libs.plugins.spotless) apply false
     alias(libs.plugins.kover)
+    alias(libs.plugins.dependency.analysis)
+}
+
+subprojects {
+    pluginManager.apply("com.autonomousapps.dependency-analysis")
 }
 
 dependencies {
@@ -57,14 +62,14 @@ kover {
 
 val qualityCheck = tasks.register("qualityCheck") {
     group = "verification"
-    description = "Runs ktlintCheck, detekt, Android lint, all unit tests, and Kover coverage verification."
+    description = "Runs spotlessCheck (ktfmt), detekt, Android lint, all unit tests, and Kover coverage verification."
     dependsOn("koverHtmlReport", "koverXmlReport", "koverVerify")
 }
 
 gradle.projectsEvaluated {
     qualityCheck.configure {
         subprojects.forEach { subproject ->
-            subproject.tasks.findByName("ktlintCheck")?.let { dependsOn(it) }
+            subproject.tasks.findByName("spotlessCheck")?.let { dependsOn(it) }
             subproject.tasks.findByName("detekt")?.let { dependsOn(it) }
             subproject.tasks.findByName("lintDebug")?.let { dependsOn(it) }
             subproject.tasks.findByName("testDebugUnitTest")?.let { dependsOn(it) }

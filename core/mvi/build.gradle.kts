@@ -2,6 +2,10 @@ plugins {
     alias(libs.plugins.cleanarch.android.library)
 }
 
+kotlin {
+    explicitApi()
+}
+
 android {
     namespace = "info.firozansari.cleanarchitecture.core.mvi"
 }

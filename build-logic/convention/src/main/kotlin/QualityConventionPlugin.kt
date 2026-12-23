@@ -1,16 +1,16 @@
+import com.diffplug.gradle.spotless.SpotlessExtension
 import dev.detekt.gradle.Detekt
 import dev.detekt.gradle.extensions.DetektExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.withType
-import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 class QualityConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("dev.detekt")
-            pluginManager.apply("org.jlleitschuh.gradle.ktlint")
+            pluginManager.apply("com.diffplug.spotless")
             pluginManager.apply("org.jetbrains.kotlinx.kover")
 
             extensions.configure<DetektExtension> {
@@ -30,12 +30,20 @@ class QualityConventionPlugin : Plugin<Project> {
                 }
             }
 
-            extensions.configure<KtlintExtension> {
-                android.set(true)
-                ignoreFailures.set(false)
-                filter {
-                    exclude("**/generated/**")
-                    exclude("**/build/**")
+            extensions.configure<SpotlessExtension> {
+                kotlin {
+                    target("src/**/*.kt")
+                    targetExclude("**/build/**", "**/generated/**")
+                    ktfmt().kotlinlangStyle().configure {
+                        it.setMaxWidth(120)
+                    }
+                }
+                kotlinGradle {
+                    target("*.kts")
+                    targetExclude("**/build/**")
+                    ktfmt().kotlinlangStyle().configure {
+                        it.setMaxWidth(120)
+                    }
                 }
             }
         }

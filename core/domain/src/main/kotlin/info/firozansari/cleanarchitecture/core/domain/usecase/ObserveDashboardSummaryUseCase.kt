@@ -16,11 +16,11 @@ import kotlinx.coroutines.flow.combine
  * Demonstrates cross-domain orchestration in the pure Kotlin domain layer without
  * coupling any feature module to another feature module.
  */
-class ObserveDashboardSummaryUseCase @Inject constructor(
+public class ObserveDashboardSummaryUseCase @Inject constructor(
     private val userRepository: UserRepository,
     private val taskRepository: TaskRepository,
 ) {
-    operator fun invoke(): Flow<DashboardSummary> = combine(
+    public operator fun invoke(): Flow<DashboardSummary> = combine(
         userRepository.observeUsers(),
         taskRepository.observeTasks(),
     ) { users, tasks ->

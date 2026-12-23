@@ -3,14 +3,14 @@ package info.firozansari.cleanarchitecture.core.model
 /**
  * Lifecycle status of a workspace [Task].
  */
-enum class TaskStatus(val displayName: String) {
+public enum class TaskStatus(public val displayName: String) {
     TODO("To Do"),
     IN_PROGRESS("In Progress"),
     DONE("Done"),
     ;
 
     /** Advances the status in a deterministic workflow cycle. */
-    fun next(): TaskStatus = when (this) {
+    public fun next(): TaskStatus = when (this) {
         TODO -> IN_PROGRESS
         IN_PROGRESS -> DONE
         DONE -> TODO
@@ -20,7 +20,7 @@ enum class TaskStatus(val displayName: String) {
 /**
  * Relative urgency level of a workspace [Task].
  */
-enum class TaskPriority(val displayName: String, val sortWeight: Int) {
+public enum class TaskPriority(public val displayName: String, public val sortWeight: Int) {
     HIGH("High", sortWeight = 3),
     MEDIUM("Medium", sortWeight = 2),
     LOW("Low", sortWeight = 1),
@@ -29,23 +29,23 @@ enum class TaskPriority(val displayName: String, val sortWeight: Int) {
 /**
  * Core domain entity representing an actionable work item.
  */
-data class Task(
-    val id: Long = 0L,
-    val title: String,
-    val description: String = "",
-    val status: TaskStatus = TaskStatus.TODO,
-    val priority: TaskPriority = TaskPriority.MEDIUM,
-    val assigneeId: Long? = null,
-    val createdAtEpochMillis: Long = 0L,
-    val updatedAtEpochMillis: Long = 0L,
+public data class Task(
+    public val id: Long = 0L,
+    public val title: String,
+    public val description: String = "",
+    public val status: TaskStatus = TaskStatus.TODO,
+    public val priority: TaskPriority = TaskPriority.MEDIUM,
+    public val assigneeId: Long? = null,
+    public val createdAtEpochMillis: Long = 0L,
+    public val updatedAtEpochMillis: Long = 0L,
 )
 
 /**
  * Aggregated read model pairing a [Task] with its optional assigned [User].
  */
-data class TaskWithAssignee(val task: Task, val assignee: User?)
+public data class TaskWithAssignee(public val task: Task, public val assignee: User?)
 
 /**
  * Aggregated read model pairing a [User] with all [Task]s assigned to them.
  */
-data class UserDetail(val user: User, val assignedTasks: List<Task>)
+public data class UserDetail(public val user: User, public val assignedTasks: List<Task>)

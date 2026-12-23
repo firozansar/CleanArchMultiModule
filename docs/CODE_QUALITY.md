@@ -11,7 +11,7 @@ Run all checks across every module with a single command:
 ```
 
 This executes:
-1. **`ktlintCheck`** across all modules (Kotlin source & Gradle Kotlin DSL scripts)
+1. **`spotlessCheck`** (`ktfmt`) across all modules (Kotlin source & Gradle Kotlin DSL scripts)
 2. **`detekt`** across all modules with zero-issue tolerance
 3. **`lintDebug`** (Android Lint) across all Android modules
 4. **Unit tests** (`test` for pure JVM modules, `testDebugUnitTest` for Android modules)
@@ -27,14 +27,12 @@ Configured in [`config/detekt/detekt.yml`](../config/detekt/detekt.yml) and appl
 - **Exceptions & Bugs**: `TooGenericExceptionCaught`, `potential-bugs`, `performance`, `empty-blocks`.
 - **Reports generated per module**: HTML, Markdown, Checkstyle XML, and SARIF (ready for GitHub Code Scanning).
 
-## 3. Ktlint & `.editorconfig`
+## 3. Spotless & ktfmt
 
-Enforced via `org.jlleitschuh.gradle.ktlint` with rules defined in [`.editorconfig`](../.editorconfig):
+Enforced via `com.diffplug.spotless` using `ktfmt().kotlinlangStyle()` with a 120-char max width (matching `config/detekt/detekt.yml` and `.editorconfig`):
 
-- `android_studio` code style, 4-space indentation, 120-char max line length, LF line endings.
-- Trailing commas enabled for clean diffs.
-- `@Composable` functions exempted from lowercase function-naming rules.
-- Auto-fix formatting at any time with `./gradlew ktlintFormat`.
+- Formats both Kotlin sources (`src/**/*.kt`) and Gradle Kotlin DSL scripts (`*.kts`).
+- Auto-fix formatting at any time with `./gradlew spotlessApply`.
 
 ## 4. Android Lint
 

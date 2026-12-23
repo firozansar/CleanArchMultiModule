@@ -18,35 +18,38 @@ import kotlinx.coroutines.flow.map
  *
  * Results are deterministically ordered with favorite members first, then alphabetically by name.
  */
-class ObserveUsersUseCase @Inject constructor(private val userRepository: UserRepository) {
-    operator fun invoke(query: String = "", role: UserRole? = null, favoritesOnly: Boolean = false): Flow<List<User>> =
-        userRepository.observeUsers().map { users ->
-            val normalizedQuery = query.trim().lowercase()
-            users
-                .filter { user ->
-                    val matchesQuery = normalizedQuery.isEmpty() ||
-                        user.fullName.lowercase().contains(normalizedQuery) ||
-                        user.email.lowercase().contains(normalizedQuery) ||
-                        user.bio.lowercase().contains(normalizedQuery)
-                    val matchesRole = role == null || user.role == role
-                    val matchesFavorite = !favoritesOnly || user.isFavorite
-                    matchesQuery && matchesRole && matchesFavorite
-                }
-                .sortedWith(
-                    compareByDescending<User> { it.isFavorite }
-                        .thenBy { it.fullName.lowercase() },
-                )
-        }
+public class ObserveUsersUseCase @Inject constructor(private val userRepository: UserRepository) {
+    public operator fun invoke(
+        query: String = "",
+        role: UserRole? = null,
+        favoritesOnly: Boolean = false,
+    ): Flow<List<User>> = userRepository.observeUsers().map { users ->
+        val normalizedQuery = query.trim().lowercase()
+        users
+            .filter { user ->
+                val matchesQuery = normalizedQuery.isEmpty() ||
+                    user.fullName.lowercase().contains(normalizedQuery) ||
+                    user.email.lowercase().contains(normalizedQuery) ||
+                    user.bio.lowercase().contains(normalizedQuery)
+                val matchesRole = role == null || user.role == role
+                val matchesFavorite = !favoritesOnly || user.isFavorite
+                matchesQuery && matchesRole && matchesFavorite
+            }
+            .sortedWith(
+                compareByDescending<User> { it.isFavorite }
+                    .thenBy { it.fullName.lowercase() },
+            )
+    }
 }
 
 /**
  * Observes a [UserDetail] combining a single team member with their assigned tasks.
  */
-class ObserveUserDetailUseCase @Inject constructor(
+public class ObserveUserDetailUseCase @Inject constructor(
     private val userRepository: UserRepository,
     private val taskRepository: TaskRepository,
 ) {
-    operator fun invoke(userId: Long): Flow<UserDetail?> = combine(
+    public operator fun invoke(userId: Long): Flow<UserDetail?> = combine(
         userRepository.observeUserById(userId),
         taskRepository.observeTasksByAssignee(userId),
     ) { user, tasks ->
@@ -66,11 +69,11 @@ class ObserveUserDetailUseCase @Inject constructor(
 /**
  * Validates and persists a new or updated [User].
  */
-class SaveUserUseCase @Inject constructor(
+public class SaveUserUseCase @Inject constructor(
     private val userRepository: UserRepository,
     private val timeProvider: TimeProvider,
 ) {
-    suspend operator fun invoke(user: User): AppResult<Long> {
+    public suspend operator fun invoke(user: User): AppResult<Long> {
         val trimmedName = user.fullName.trim()
         val trimmedEmail = user.email.trim()
         val validationError = validate(trimmedName, trimmedEmail)
@@ -103,14 +106,14 @@ class SaveUserUseCase @Inject constructor(
 /**
  * Toggles the favorite state for a team member.
  */
-class ToggleUserFavoriteUseCase @Inject constructor(private val userRepository: UserRepository) {
-    suspend operator fun invoke(userId: Long, isFavorite: Boolean): AppResult<Unit> =
+public class ToggleUserFavoriteUseCase @Inject constructor(private val userRepository: UserRepository) {
+    public suspend operator fun invoke(userId: Long, isFavorite: Boolean): AppResult<Unit> =
         userRepository.setFavorite(userId = userId, isFavorite = isFavorite)
 }
 
 /**
  * Permanently removes a team member from local storage.
  */
-class DeleteUserUseCase @Inject constructor(private val userRepository: UserRepository) {
-    suspend operator fun invoke(userId: Long): AppResult<Unit> = userRepository.deleteUser(userId)
+public class DeleteUserUseCase @Inject constructor(private val userRepository: UserRepository) {
+    public suspend operator fun invoke(userId: Long): AppResult<Unit> = userRepository.deleteUser(userId)
 }

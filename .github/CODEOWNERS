@@ -1,0 +1,22 @@
+# Surgical code ownership for high-risk build, manifest, and shrinking files.
+
+# Gradle build scripts, version catalog, and convention plugins
+/build.gradle.kts @firozansar
+/settings.gradle.kts @firozansar
+/gradle.properties @firozansar
+/gradle/ @firozansar
+/build-logic/ @firozansar
+**/build.gradle.kts @firozansar
+
+# Android manifests
+**/AndroidManifest.xml @firozansar
+
+# ProGuard / R8 keep rules
+**/*.pro @firozansar
+**/proguard-rules.pro @firozansar
+**/consumer-rules.pro @firozansar
+
+# CI and quality configs
+/.github/ @firozansar
+/config/detekt/ @firozansar
+/.editorconfig @firozansar

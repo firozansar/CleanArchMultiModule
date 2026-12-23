@@ -33,8 +33,9 @@ internal fun Project.configureKotlinAndroid(extension: ApplicationExtension) {
 
         lint {
             abortOnError = true
-            warningsAsErrors = false
+            warningsAsErrors = true
             checkDependencies = true
+            baseline = file("lint-baseline.xml")
             disable += setOf(
                 "GradleDependency",
                 "AndroidGradlePluginVersion",
@@ -72,7 +73,8 @@ internal fun Project.configureKotlinAndroid(extension: LibraryExtension) {
 
         lint {
             abortOnError = true
-            warningsAsErrors = false
+            warningsAsErrors = true
+            baseline = file("lint-baseline.xml")
             disable += setOf(
                 "GradleDependency",
                 "AndroidGradlePluginVersion",
