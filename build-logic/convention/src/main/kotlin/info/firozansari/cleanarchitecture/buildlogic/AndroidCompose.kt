@@ -37,7 +37,7 @@ private fun Project.configureComposeDependencies() {
         add("androidTestImplementation", platform(bom))
         add("implementation", libs.findBundle("compose").get())
         add("debugImplementation", libs.findLibrary("androidx-compose-ui-tooling").get())
-        add("debugImplementation", libs.findLibrary("androidx-compose-ui-test-manifest").get())
+        add("debugRuntimeOnly", libs.findLibrary("androidx-compose-ui-test-manifest").get())
         add("androidTestImplementation", libs.findLibrary("androidx-compose-ui-test-junit4").get())
     }
 }

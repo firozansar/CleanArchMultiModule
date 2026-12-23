@@ -67,7 +67,6 @@ dependencies {
     implementation(projects.core.domain)
     implementation(projects.core.database)
     implementation(projects.core.data)
-    implementation(projects.core.mvi)
     implementation(projects.core.designsystem)
 
     implementation(projects.feature.dashboard)
@@ -75,7 +74,6 @@ dependencies {
     implementation(projects.feature.tasks)
     implementation(projects.feature.settings)
 
-    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.tracing)
     implementation(libs.bundles.lifecycle)
@@ -83,7 +81,6 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
 
     testImplementation(libs.bundles.unit.testing)
-    androidTestImplementation(libs.androidx.test.ext.junit)
-    androidTestImplementation(libs.androidx.test.runner)
+    androidTestRuntimeOnly(libs.androidx.test.runner)
     androidTestUtil(libs.androidx.test.orchestrator)
 }

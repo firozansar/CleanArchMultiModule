@@ -31,6 +31,9 @@ rootProject.name = "CleanArchMultiModule"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
+// Workaround for Android Studio triggering empty testClasses on included build-logic convention plugins.
+gradle.startParameter.excludedTaskNames.addAll(listOf(":build-logic:convention:testClasses"))
+
 include(":app")
 include(":lint-checks")
 

@@ -18,7 +18,7 @@ dependencies {
     implementation(projects.core.database)
 
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.kotlinx.coroutines.android)
+    runtimeOnly(libs.kotlinx.coroutines.android)
 
     testImplementation(projects.core.testing)
     testImplementation(libs.bundles.unit.testing)
