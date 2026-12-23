@@ -6,9 +6,7 @@ import info.firozansari.cleanarchitecture.core.mvi.UiEffect
 import info.firozansari.cleanarchitecture.core.mvi.UiIntent
 import info.firozansari.cleanarchitecture.core.mvi.UiState
 
-/**
- * MVI contract for the User Detail screen.
- */
+/** MVI contract for the User Detail screen. */
 object UserDetailContract {
     /** Immutable state rendered by [UserDetailScreen]. */
     data class State(

@@ -22,17 +22,17 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 class OfflineFirstRepositoriesTest {
-    @get:Rule
-    val tempFolder = TemporaryFolder()
+    @get:Rule val tempFolder = TemporaryFolder()
 
     @Test
     fun `OfflineFirstTaskRepository supports CRUD and reports NotFound for missing rows`() = runTest {
         val testDispatcher = StandardTestDispatcher(testScheduler)
         val fakeDao = InMemoryTaskDao()
-        val repo = OfflineFirstTaskRepository(
-            taskDao = fakeDao,
-            dispatchers = TestDispatcherProvider(testDispatcher),
-        )
+        val repo =
+            OfflineFirstTaskRepository(
+                taskDao = fakeDao,
+                dispatchers = TestDispatcherProvider(testDispatcher),
+            )
 
         val inserted = repo.upsertTask(TestFixtures.highPriorityTodo.copy(id = 0L))
         assertThat(inserted).isInstanceOf(AppResult.Success::class.java)
@@ -57,14 +57,16 @@ class OfflineFirstRepositoriesTest {
     @Test
     fun `DataStorePreferencesRepository persists theme mode and compact layout flag`() = runTest {
         val testDispatcher = StandardTestDispatcher(testScheduler)
-        val dataStore = PreferenceDataStoreFactory.create(
-            scope = backgroundScope,
-            produceFile = { tempFolder.newFile("test_prefs.preferences_pb") },
-        )
-        val repo = DataStorePreferencesRepository(
-            dataStore = dataStore,
-            dispatchers = TestDispatcherProvider(testDispatcher),
-        )
+        val dataStore =
+            PreferenceDataStoreFactory.create(
+                scope = backgroundScope,
+                produceFile = { tempFolder.newFile("test_prefs.preferences_pb") },
+            )
+        val repo =
+            DataStorePreferencesRepository(
+                dataStore = dataStore,
+                dispatchers = TestDispatcherProvider(testDispatcher),
+            )
 
         val initial = repo.observePreferences().first()
         assertThat(initial.themeMode).isEqualTo(ThemeMode.SYSTEM)
@@ -85,11 +87,13 @@ private class InMemoryTaskDao : TaskDao {
 
     override fun observeAll(): Flow<List<TaskEntity>> = items
 
-    override fun observeByAssignee(userId: Long): Flow<List<TaskEntity>> =
-        items.map { list -> list.filter { it.assigneeId == userId } }
+    override fun observeByAssignee(userId: Long): Flow<List<TaskEntity>> = items.map { list ->
+        list.filter { it.assigneeId == userId }
+    }
 
-    override fun observeById(taskId: Long): Flow<TaskEntity?> =
-        items.map { list -> list.firstOrNull { it.id == taskId } }
+    override fun observeById(taskId: Long): Flow<TaskEntity?> = items.map { list ->
+        list.firstOrNull { it.id == taskId }
+    }
 
     override suspend fun upsert(entity: TaskEntity): Long {
         val existing = items.value.any { it.id == entity.id && entity.id != 0L }

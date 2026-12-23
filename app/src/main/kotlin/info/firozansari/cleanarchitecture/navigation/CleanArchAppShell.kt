@@ -35,32 +35,31 @@ import info.firozansari.cleanarchitecture.feature.users.navigation.usersFeatureG
 
 private data class TopLevelDestination(val route: Any, val label: String, val icon: ImageVector)
 
-private val TopLevelDestinations = listOf(
-    TopLevelDestination(
-        route = DashboardRoute,
-        label = "Overview",
-        icon = Icons.Default.Dashboard,
-    ),
-    TopLevelDestination(
-        route = TaskListRoute,
-        label = "Tasks",
-        icon = Icons.Default.TaskAlt,
-    ),
-    TopLevelDestination(
-        route = UserListRoute,
-        label = "Team",
-        icon = Icons.Default.People,
-    ),
-    TopLevelDestination(
-        route = SettingsRoute,
-        label = "Settings",
-        icon = Icons.Default.Settings,
-    ),
-)
+private val TopLevelDestinations =
+    listOf(
+        TopLevelDestination(
+            route = DashboardRoute,
+            label = "Overview",
+            icon = Icons.Default.Dashboard,
+        ),
+        TopLevelDestination(
+            route = TaskListRoute,
+            label = "Tasks",
+            icon = Icons.Default.TaskAlt,
+        ),
+        TopLevelDestination(
+            route = UserListRoute,
+            label = "Team",
+            icon = Icons.Default.People,
+        ),
+        TopLevelDestination(
+            route = SettingsRoute,
+            label = "Settings",
+            icon = Icons.Default.Settings,
+        ),
+    )
 
-/**
- * Root application shell combining bottom navigation and the multi-feature [NavHost].
- */
+/** Root application shell combining bottom navigation and the multi-feature [NavHost]. */
 @Composable
 fun CleanArchAppShell(navController: NavHostController = rememberNavController()) {
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -75,9 +74,10 @@ fun CleanArchAppShell(navController: NavHostController = rememberNavController()
             if (showBottomBar) {
                 NavigationBar {
                     TopLevelDestinations.forEach { destination ->
-                        val selected = currentDestination?.hierarchy?.any {
-                            it.hasRoute(destination.route::class)
-                        } == true
+                        val selected =
+                            currentDestination?.hierarchy?.any {
+                                it.hasRoute(destination.route::class)
+                            } == true
                         NavigationBarItem(
                             selected = selected,
                             onClick = { navController.navigateTopLevel(destination.route) },

@@ -57,9 +57,7 @@ import info.firozansari.cleanarchitecture.core.model.TaskWithAssignee
 import info.firozansari.cleanarchitecture.core.model.User
 import info.firozansari.cleanarchitecture.core.model.UserRole
 
-/**
- * Stateful route composable connecting [DashboardViewModel] to [DashboardScreen].
- */
+/** Stateful route composable connecting [DashboardViewModel] to [DashboardScreen]. */
 @Composable
 fun DashboardRouteScreen(
     onNavigateToTasks: () -> Unit,
@@ -88,9 +86,7 @@ fun DashboardRouteScreen(
     )
 }
 
-/**
- * Stateless presentation composable for the Dashboard screen.
- */
+/** Stateless presentation composable for the Dashboard screen. */
 @Composable
 fun DashboardScreen(
     state: DashboardContract.State,
@@ -108,22 +104,25 @@ fun DashboardScreen(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         when {
-            state.isLoading -> LoadingStateView(
-                message = "Loading workspace metrics...",
-                modifier = Modifier.padding(innerPadding),
-            )
+            state.isLoading ->
+                LoadingStateView(
+                    message = "Loading workspace metrics...",
+                    modifier = Modifier.padding(innerPadding),
+                )
 
-            state.errorMessage != null -> ErrorStateView(
-                message = state.errorMessage,
-                onRetry = { onIntent(DashboardContract.Intent.RetryClicked) },
-                modifier = Modifier.padding(innerPadding),
-            )
+            state.errorMessage != null ->
+                ErrorStateView(
+                    message = state.errorMessage,
+                    onRetry = { onIntent(DashboardContract.Intent.RetryClicked) },
+                    modifier = Modifier.padding(innerPadding),
+                )
 
-            state.summary != null -> DashboardContent(
-                summary = state.summary,
-                onIntent = onIntent,
-                modifier = Modifier.padding(innerPadding),
-            )
+            state.summary != null ->
+                DashboardContent(
+                    summary = state.summary,
+                    onIntent = onIntent,
+                    modifier = Modifier.padding(innerPadding),
+                )
         }
     }
 }
@@ -258,9 +257,7 @@ private fun CompletionProgressCard(summary: DashboardSummary) {
             )
             LinearProgressIndicator(
                 progress = { summary.completionPercent / 100f },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(8.dp),
+                modifier = Modifier.fillMaxWidth().height(8.dp),
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -290,9 +287,7 @@ private fun FocusTaskCard(item: TaskWithAssignee, onCycleStatus: () -> Unit) {
         shape = RoundedCornerShape(14.dp),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
@@ -334,9 +329,7 @@ private fun FocusTaskCard(item: TaskWithAssignee, onCycleStatus: () -> Unit) {
 @Composable
 private fun FavoriteUserChipCard(user: User, onClick: () -> Unit) {
     Card(
-        modifier = Modifier
-            .width(160.dp)
-            .clickable(onClick = onClick),
+        modifier = Modifier.width(160.dp).clickable(onClick = onClick),
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
@@ -369,44 +362,50 @@ private fun FavoriteUserChipCard(user: User, onClick: () -> Unit) {
 private fun DashboardScreenPreview() {
     CleanArchTheme {
         DashboardScreen(
-            state = DashboardContract.State(
-                isLoading = false,
-                summary = DashboardSummary(
-                    totalUsers = 5,
-                    favoriteUsersCount = 2,
-                    totalTasks = 7,
-                    todoCount = 3,
-                    inProgressCount = 2,
-                    doneCount = 2,
-                    completionPercent = 28,
-                    highPriorityOpenTasks = listOf(
-                        TaskWithAssignee(
-                            task = Task(
-                                id = 1L,
-                                title = "Audit Compose recomposition hotspots",
-                                status = TaskStatus.IN_PROGRESS,
-                                priority = TaskPriority.HIGH,
-                            ),
-                            assignee = User(
-                                id = 1L,
-                                fullName = "Amina Patel",
-                                email = "amina@cleanarch.dev",
-                                role = UserRole.ENGINEERING,
-                                isFavorite = true,
-                            ),
+            state =
+                DashboardContract.State(
+                    isLoading = false,
+                    summary =
+                        DashboardSummary(
+                            totalUsers = 5,
+                            favoriteUsersCount = 2,
+                            totalTasks = 7,
+                            todoCount = 3,
+                            inProgressCount = 2,
+                            doneCount = 2,
+                            completionPercent = 28,
+                            highPriorityOpenTasks =
+                                listOf(
+                                    TaskWithAssignee(
+                                        task =
+                                            Task(
+                                                id = 1L,
+                                                title = "Audit Compose recomposition hotspots",
+                                                status = TaskStatus.IN_PROGRESS,
+                                                priority = TaskPriority.HIGH,
+                                            ),
+                                        assignee =
+                                            User(
+                                                id = 1L,
+                                                fullName = "Amina Patel",
+                                                email = "amina@cleanarch.dev",
+                                                role = UserRole.ENGINEERING,
+                                                isFavorite = true,
+                                            ),
+                                    ),
+                                ),
+                            favoriteUsers =
+                                listOf(
+                                    User(
+                                        id = 1L,
+                                        fullName = "Amina Patel",
+                                        email = "amina@cleanarch.dev",
+                                        role = UserRole.ENGINEERING,
+                                        isFavorite = true,
+                                    ),
+                                ),
                         ),
-                    ),
-                    favoriteUsers = listOf(
-                        User(
-                            id = 1L,
-                            fullName = "Amina Patel",
-                            email = "amina@cleanarch.dev",
-                            role = UserRole.ENGINEERING,
-                            isFavorite = true,
-                        ),
-                    ),
                 ),
-            ),
             snackbarHostState = remember { SnackbarHostState() },
             onIntent = {},
         )

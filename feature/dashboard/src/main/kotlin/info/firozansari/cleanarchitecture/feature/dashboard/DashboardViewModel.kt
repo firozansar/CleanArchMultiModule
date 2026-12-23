@@ -13,16 +13,17 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
-/**
- * MVI ViewModel powering [DashboardScreen].
- */
+/** MVI ViewModel powering [DashboardScreen]. */
 @HiltViewModel
-class DashboardViewModel @Inject constructor(
+class DashboardViewModel
+@Inject
+constructor(
     private val observeDashboardSummary: ObserveDashboardSummaryUseCase,
     private val updateTaskStatus: UpdateTaskStatusUseCase,
-) : MviViewModel<DashboardContract.State, DashboardContract.Intent, DashboardContract.Effect>(
-    initialState = DashboardContract.State(),
-) {
+) :
+    MviViewModel<DashboardContract.State, DashboardContract.Intent, DashboardContract.Effect>(
+        initialState = DashboardContract.State(),
+    ) {
     private var observeJob: Job? = null
 
     init {
@@ -31,22 +32,26 @@ class DashboardViewModel @Inject constructor(
 
     override fun onIntent(intent: DashboardContract.Intent) {
         when (intent) {
-            is DashboardContract.Intent.CycleTaskStatus -> cycleTaskStatus(
-                taskId = intent.taskId,
-                currentStatus = intent.currentStatus,
-            )
+            is DashboardContract.Intent.CycleTaskStatus ->
+                cycleTaskStatus(
+                    taskId = intent.taskId,
+                    currentStatus = intent.currentStatus,
+                )
 
-            is DashboardContract.Intent.UserClicked -> emitEffect(
-                DashboardContract.Effect.NavigateToUserDetail(intent.userId),
-            )
+            is DashboardContract.Intent.UserClicked ->
+                emitEffect(
+                    DashboardContract.Effect.NavigateToUserDetail(intent.userId),
+                )
 
-            DashboardContract.Intent.ViewAllTasksClicked -> emitEffect(
-                DashboardContract.Effect.NavigateToTasks,
-            )
+            DashboardContract.Intent.ViewAllTasksClicked ->
+                emitEffect(
+                    DashboardContract.Effect.NavigateToTasks,
+                )
 
-            DashboardContract.Intent.ViewAllUsersClicked -> emitEffect(
-                DashboardContract.Effect.NavigateToUsers,
-            )
+            DashboardContract.Intent.ViewAllUsersClicked ->
+                emitEffect(
+                    DashboardContract.Effect.NavigateToUsers,
+                )
 
             DashboardContract.Intent.RetryClicked -> startObserving()
         }

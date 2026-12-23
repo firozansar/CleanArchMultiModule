@@ -5,9 +5,7 @@ import info.firozansari.cleanarchitecture.core.mvi.UiEffect
 import info.firozansari.cleanarchitecture.core.mvi.UiIntent
 import info.firozansari.cleanarchitecture.core.mvi.UiState
 
-/**
- * MVI contract for the Settings feature.
- */
+/** MVI contract for the Settings feature. */
 object SettingsContract {
     /** Immutable state rendered by [SettingsScreen]. */
     data class State(

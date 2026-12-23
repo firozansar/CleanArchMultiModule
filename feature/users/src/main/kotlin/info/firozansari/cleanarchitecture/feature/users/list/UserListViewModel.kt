@@ -17,17 +17,18 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * MVI ViewModel managing search, filtering, favorite toggling, and creation of team members.
- */
+/** MVI ViewModel managing search, filtering, favorite toggling, and creation of team members. */
 @HiltViewModel
-class UserListViewModel @Inject constructor(
+class UserListViewModel
+@Inject
+constructor(
     private val observeUsers: ObserveUsersUseCase,
     private val saveUser: SaveUserUseCase,
     private val toggleUserFavorite: ToggleUserFavoriteUseCase,
-) : MviViewModel<UserListContract.State, UserListContract.Intent, UserListContract.Effect>(
-    initialState = UserListContract.State(),
-) {
+) :
+    MviViewModel<UserListContract.State, UserListContract.Intent, UserListContract.Effect>(
+        initialState = UserListContract.State(),
+    ) {
     private data class FilterCriteria(
         val query: String = "",
         val role: UserRole? = null,
@@ -86,19 +87,22 @@ class UserListViewModel @Inject constructor(
             }
 
             is UserListContract.Intent.ToggleUserFavorite -> toggleFavorite(intent.userId, intent.isFavorite)
-            is UserListContract.Intent.UserClicked -> emitEffect(
-                UserListContract.Effect.NavigateToUserDetail(intent.userId),
-            )
+            is UserListContract.Intent.UserClicked ->
+                emitEffect(
+                    UserListContract.Effect.NavigateToUserDetail(intent.userId),
+                )
 
             UserListContract.Intent.OpenAddUserDialog -> updateState { copy(editor = UserEditorState()) }
             UserListContract.Intent.DismissAddUserDialog -> updateState { copy(editor = null) }
-            is UserListContract.Intent.EditorNameChanged -> updateEditor {
-                copy(fullName = intent.value, validationError = null)
-            }
+            is UserListContract.Intent.EditorNameChanged ->
+                updateEditor {
+                    copy(fullName = intent.value, validationError = null)
+                }
 
-            is UserListContract.Intent.EditorEmailChanged -> updateEditor {
-                copy(email = intent.value, validationError = null)
-            }
+            is UserListContract.Intent.EditorEmailChanged ->
+                updateEditor {
+                    copy(email = intent.value, validationError = null)
+                }
 
             is UserListContract.Intent.EditorRoleChanged -> updateEditor { copy(role = intent.role) }
             is UserListContract.Intent.EditorBioChanged -> updateEditor { copy(bio = intent.value) }
@@ -122,14 +126,15 @@ class UserListViewModel @Inject constructor(
         val form = currentState.editor ?: return
         viewModelScope.launch {
             updateEditor { copy(isSaving = true, validationError = null) }
-            val result = saveUser(
-                User(
-                    fullName = form.fullName,
-                    email = form.email,
-                    role = form.role,
-                    bio = form.bio,
-                ),
-            )
+            val result =
+                saveUser(
+                    User(
+                        fullName = form.fullName,
+                        email = form.email,
+                        role = form.role,
+                        bio = form.bio,
+                    ),
+                )
             result
                 .onSuccess {
                     updateState { copy(editor = null) }

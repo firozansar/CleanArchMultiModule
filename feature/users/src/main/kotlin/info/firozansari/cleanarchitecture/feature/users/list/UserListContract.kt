@@ -6,9 +6,7 @@ import info.firozansari.cleanarchitecture.core.mvi.UiEffect
 import info.firozansari.cleanarchitecture.core.mvi.UiIntent
 import info.firozansari.cleanarchitecture.core.mvi.UiState
 
-/**
- * Editable form state for creating a new team member.
- */
+/** Editable form state for creating a new team member. */
 data class UserEditorState(
     val fullName: String = "",
     val email: String = "",
@@ -18,9 +16,7 @@ data class UserEditorState(
     val isSaving: Boolean = false,
 )
 
-/**
- * MVI contract for the Team Directory list screen.
- */
+/** MVI contract for the Team Directory list screen. */
 object UserListContract {
     /** Immutable state rendered by [UserListScreen]. */
     data class State(

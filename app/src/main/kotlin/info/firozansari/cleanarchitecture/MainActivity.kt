@@ -21,27 +21,24 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/**
- * Activity-scoped ViewModel exposing the user's selected [ThemeMode].
- */
+/** Activity-scoped ViewModel exposing the user's selected [ThemeMode]. */
 @HiltViewModel
 class MainActivityViewModel @Inject constructor(observeUserPreferences: ObserveUserPreferencesUseCase) : ViewModel() {
-    val themeMode: StateFlow<ThemeMode> = observeUserPreferences()
-        .map { it.themeMode }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
-            initialValue = ThemeMode.SYSTEM,
-        )
+    val themeMode: StateFlow<ThemeMode> =
+        observeUserPreferences()
+            .map { it.themeMode }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = ThemeMode.SYSTEM,
+            )
 
     private companion object {
         const val STOP_TIMEOUT_MS = 5_000L
     }
 }
 
-/**
- * Single-activity host for the Jetpack Compose navigation graph.
- */
+/** Single-activity host for the Jetpack Compose navigation graph. */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

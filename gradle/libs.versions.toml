@@ -1,6 +1,6 @@
 [versions]
 # Build & SDK
-androidGradlePlugin = "9.4.1"
+androidGradlePlugin = "9.5.3"
 compileSdk = "37"
 minSdk = "26"
 targetSdk = "36"
@@ -31,8 +31,10 @@ room = "2.8.4"
 
 # Code Quality & Coverage
 detekt = "2.0.0-alpha.7"
-ktlintPlugin = "14.2.0"
+spotless = "8.12.0"
 kover = "0.9.11"
+dependencyAnalysis = "3.21.0"
+androidLint = "32.5.3"
 
 # Testing
 junit = "4.13.2"
@@ -40,6 +42,7 @@ turbine = "1.2.1"
 truth = "1.4.2"
 androidxTestCore = "1.6.1"
 androidxTestRunner = "1.6.2"
+androidxTestOrchestrator = "1.5.1"
 androidxTestExtJunit = "1.2.1"
 robolectric = "4.14.1"
 
@@ -52,7 +55,7 @@ ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devto
 hilt-gradlePlugin = { group = "com.google.dagger", name = "hilt-android-gradle-plugin", version.ref = "hilt" }
 room-gradlePlugin = { group = "androidx.room", name = "room-gradle-plugin", version.ref = "room" }
 detekt-gradlePlugin = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
-ktlint-gradlePlugin = { group = "org.jlleitschuh.gradle", name = "ktlint-gradle", version.ref = "ktlintPlugin" }
+spotless-gradlePlugin = { group = "com.diffplug.spotless", name = "spotless-plugin-gradle", version.ref = "spotless" }
 kover-gradlePlugin = { group = "org.jetbrains.kotlinx", name = "kover-gradle-plugin", version.ref = "kover" }
 
 # Kotlin & Coroutines
@@ -97,10 +100,13 @@ room-testing = { group = "androidx.room", name = "room-testing", version.ref = "
 
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+lint-api = { group = "com.android.tools.lint", name = "lint-api", version.ref = "androidLint" }
+lint-tests = { group = "com.android.tools.lint", name = "lint-tests", version.ref = "androidLint" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 androidx-test-core = { group = "androidx.test", name = "core-ktx", version.ref = "androidxTestCore" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+androidx-test-orchestrator = { group = "androidx.test", name = "orchestrator", version.ref = "androidxTestOrchestrator" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExtJunit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 
@@ -135,8 +141,9 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 room = { id = "androidx.room", version.ref = "room" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
-ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+dependency-analysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependencyAnalysis" }
 
 # Local Convention Plugins
 cleanarch-android-application = { id = "cleanarch.android.application" }

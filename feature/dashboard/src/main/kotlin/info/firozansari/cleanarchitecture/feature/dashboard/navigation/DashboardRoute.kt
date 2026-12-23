@@ -6,8 +6,7 @@ import info.firozansari.cleanarchitecture.feature.dashboard.DashboardRouteScreen
 import kotlinx.serialization.Serializable
 
 /** Type-safe navigation destination for the Dashboard tab. */
-@Serializable
-data object DashboardRoute
+@Serializable data object DashboardRoute
 
 /** Registers the Dashboard destination inside the application navigation graph. */
 fun NavGraphBuilder.dashboardScreen(

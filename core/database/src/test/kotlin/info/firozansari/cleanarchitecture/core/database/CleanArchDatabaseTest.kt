@@ -27,9 +27,7 @@ class CleanArchDatabaseTest {
     @Before
     fun setUp() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        database = Room.inMemoryDatabaseBuilder(context, CleanArchDatabase::class.java)
-            .allowMainThreadQueries()
-            .build()
+        database = Room.inMemoryDatabaseBuilder(context, CleanArchDatabase::class.java).allowMainThreadQueries().build()
     }
 
     @After
@@ -39,27 +37,33 @@ class CleanArchDatabaseTest {
 
     @Test
     fun `deleting a user sets assignee_id to null on assigned tasks`() = runTest {
-        val userId = database.userDao().upsert(
-            UserEntity(
-                fullName = "Amina Patel",
-                email = "amina@cleanarch.dev",
-                role = UserRole.ENGINEERING,
-                bio = "Lead engineer",
-                isFavorite = true,
-                createdAtEpochMillis = 1_000L,
-            ),
-        )
-        val taskId = database.taskDao().upsert(
-            TaskEntity(
-                title = "Verify foreign key",
-                description = "SET_NULL behavior",
-                status = TaskStatus.TODO,
-                priority = TaskPriority.HIGH,
-                assigneeId = userId,
-                createdAtEpochMillis = 1_000L,
-                updatedAtEpochMillis = 1_000L,
-            ),
-        )
+        val userId =
+            database
+                .userDao()
+                .upsert(
+                    UserEntity(
+                        fullName = "Amina Patel",
+                        email = "amina@cleanarch.dev",
+                        role = UserRole.ENGINEERING,
+                        bio = "Lead engineer",
+                        isFavorite = true,
+                        createdAtEpochMillis = 1_000L,
+                    ),
+                )
+        val taskId =
+            database
+                .taskDao()
+                .upsert(
+                    TaskEntity(
+                        title = "Verify foreign key",
+                        description = "SET_NULL behavior",
+                        status = TaskStatus.TODO,
+                        priority = TaskPriority.HIGH,
+                        assigneeId = userId,
+                        createdAtEpochMillis = 1_000L,
+                        updatedAtEpochMillis = 1_000L,
+                    ),
+                )
 
         database.userDao().deleteById(userId)
 
@@ -70,9 +74,10 @@ class CleanArchDatabaseTest {
 
     @Test
     fun `SampleDataSeeder seeds once when empty and resets cleanly`() = runTest {
-        val fixedTime = object : TimeProvider {
-            override fun nowEpochMillis(): Long = 1_750_000_000_000L
-        }
+        val fixedTime =
+            object : TimeProvider {
+                override fun nowEpochMillis(): Long = 1_750_000_000_000L
+            }
         val seeder = SampleDataSeeder(database = database, timeProvider = fixedTime)
 
         seeder.seedIfEmpty()

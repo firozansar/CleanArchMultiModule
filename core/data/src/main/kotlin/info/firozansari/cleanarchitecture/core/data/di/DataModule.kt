@@ -23,36 +23,24 @@ import info.firozansari.cleanarchitecture.core.domain.repository.TaskRepository
 import info.firozansari.cleanarchitecture.core.domain.repository.UserRepository
 import javax.inject.Singleton
 
-/**
- * Hilt bindings connecting pure domain interfaces to data-layer implementations.
- */
+/** Hilt bindings connecting pure domain interfaces to data-layer implementations. */
 @Module
 @InstallIn(SingletonComponent::class)
 internal abstract class DataBindingsModule {
-    @Binds
-    @Singleton
-    abstract fun bindUserRepository(impl: OfflineFirstUserRepository): UserRepository
+    @Binds @Singleton abstract fun bindUserRepository(impl: OfflineFirstUserRepository): UserRepository
 
-    @Binds
-    @Singleton
-    abstract fun bindTaskRepository(impl: OfflineFirstTaskRepository): TaskRepository
+    @Binds @Singleton abstract fun bindTaskRepository(impl: OfflineFirstTaskRepository): TaskRepository
 
     @Binds
     @Singleton
     abstract fun bindPreferencesRepository(impl: DataStorePreferencesRepository): PreferencesRepository
 
-    @Binds
-    @Singleton
-    abstract fun bindDispatcherProvider(impl: DefaultDispatcherProvider): DispatcherProvider
+    @Binds @Singleton abstract fun bindDispatcherProvider(impl: DefaultDispatcherProvider): DispatcherProvider
 
-    @Binds
-    @Singleton
-    abstract fun bindTimeProvider(impl: SystemTimeProvider): TimeProvider
+    @Binds @Singleton abstract fun bindTimeProvider(impl: SystemTimeProvider): TimeProvider
 }
 
-/**
- * Hilt provider module for Preferences DataStore.
- */
+/** Hilt provider module for Preferences DataStore. */
 @Module
 @InstallIn(SingletonComponent::class)
 internal object DataStoreModule {

@@ -7,21 +7,24 @@ class DomainModelsTest {
 
     @Test
     fun `user initials derive up to two uppercase letters`() {
-        val fullNameUser = User(
-            fullName = "  amina   patel  ",
-            email = "amina@cleanarch.dev",
-            role = UserRole.ENGINEERING,
-        )
-        val singleNameUser = User(
-            fullName = "Prince",
-            email = "prince@cleanarch.dev",
-            role = UserRole.DESIGN,
-        )
-        val blankNameUser = User(
-            fullName = "   ",
-            email = "blank@cleanarch.dev",
-            role = UserRole.QA,
-        )
+        val fullNameUser =
+            User(
+                fullName = "  amina   patel  ",
+                email = "amina@cleanarch.dev",
+                role = UserRole.ENGINEERING,
+            )
+        val singleNameUser =
+            User(
+                fullName = "Prince",
+                email = "prince@cleanarch.dev",
+                role = UserRole.DESIGN,
+            )
+        val blankNameUser =
+            User(
+                fullName = "   ",
+                email = "blank@cleanarch.dev",
+                role = UserRole.QA,
+            )
 
         assertThat(fullNameUser.initials).isEqualTo("AP")
         assertThat(singleNameUser.initials).isEqualTo("P")

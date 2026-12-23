@@ -11,21 +11,17 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Marker interface for an immutable UI state snapshot rendered by a Compose screen.
- */
-interface UiState
+/** Marker interface for an immutable UI state snapshot rendered by a Compose screen. */
+public interface UiState
+
+/** Marker interface for user actions or lifecycle triggers dispatched from the UI to a ViewModel. */
+public interface UiIntent
 
 /**
- * Marker interface for user actions or lifecycle triggers dispatched from the UI to a ViewModel.
+ * Marker interface for one-off side effects (e.g., navigation, snackbars, dialogs) that should be consumed exactly once
+ * by the UI.
  */
-interface UiIntent
-
-/**
- * Marker interface for one-off side effects (e.g., navigation, snackbars, dialogs)
- * that should be consumed exactly once by the UI.
- */
-interface UiEffect
+public interface UiEffect
 
 /**
  * Base [ViewModel] implementing strict Unidirectional Data Flow (MVI).
@@ -39,37 +35,31 @@ interface UiEffect
  * @param E One-off side effect implementing [UiEffect].
  * @param initialState Starting state emitted immediately upon creation.
  */
-abstract class MviViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialState: S) : ViewModel() {
+public abstract class MviViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialState: S) : ViewModel() {
 
     private val _state = MutableStateFlow(initialState)
 
     /** Observable state stream rendered by the UI. */
-    val state: StateFlow<S> = _state.asStateFlow()
+    public val state: StateFlow<S> = _state.asStateFlow()
 
     private val _effects = Channel<E>(Channel.BUFFERED)
 
     /** Hot, buffered stream of one-off UI side effects. */
-    val effects: Flow<E> = _effects.receiveAsFlow()
+    public val effects: Flow<E> = _effects.receiveAsFlow()
 
     /** Convenience accessor for the latest state snapshot inside subclasses. */
     protected val currentState: S
         get() = _state.value
 
-    /**
-     * Single entry point for all user interactions and UI events.
-     */
-    abstract fun onIntent(intent: I)
+    /** Single entry point for all user interactions and UI events. */
+    public abstract fun onIntent(intent: I)
 
-    /**
-     * Atomically reduces the current [UiState] to a new immutable state.
-     */
+    /** Atomically reduces the current [UiState] to a new immutable state. */
     protected fun updateState(reducer: S.() -> S) {
         _state.update(reducer)
     }
 
-    /**
-     * Emits a one-off [UiEffect] on [viewModelScope].
-     */
+    /** Emits a one-off [UiEffect] on [viewModelScope]. */
     protected fun emitEffect(effect: E) {
         viewModelScope.launch {
             _effects.send(effect)

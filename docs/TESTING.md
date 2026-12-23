@@ -39,7 +39,26 @@ Because `:core:testing` is a pure JVM module (`cleanarch.jvm.library`), both pur
 
 # Run instrumented Compose tests (requires a connected device or emulator)
 ./gradlew :app:connectedDebugAndroidTest
+
+# Run instrumented tests on Gradle Managed Device (Pixel 6 API 35, Android Test Orchestrator, clearPackageData)
+./gradlew :app:pixel6Api35DebugAndroidTest
+
+# Run only quarantined @FlakyTest instrumented tests
+./gradlew :app:pixel6Api35DebugAndroidTest -PincludeFlaky=true
 ```
+
+### Android Test Orchestrator, GMD & `@FlakyTest` Quarantine
+
+Configured in `app/build.gradle.kts`:
+- **Android Test Orchestrator** (`ANDROIDX_TEST_ORCHESTRATOR` + `clearPackageData = "true"`) isolates each instrumented test in its own process with clean app data.
+- **Gradle Managed Device** (`pixel6Api35`: Pixel 6, API 35, `aosp-atd`) provides a reproducible headless emulator target.
+- **`@FlakyTest` Quarantine**: The default lane passes `notAnnotation = androidx.test.filters.FlakyTest`. Pass `-PincludeFlaky=true` to run only quarantined tests.
+
+### Bivalent Repository Contract Tests
+
+`core/data/src/test/.../repository/contract/` defines abstract contract suites (`UserRepositoryContractTest`, `TaskRepositoryContractTest`, `PreferencesRepositoryContractTest`) executed identically against:
+- Stateful fakes in `:core:testing` (`FakeUserRepository`, `FakeTaskRepository`, `FakePreferencesRepository`)
+- Real Room/DataStore implementations (`OfflineFirstUserRepository`, `OfflineFirstTaskRepository` via Robolectric, and `DataStorePreferencesRepository`)
 
 ## 4. Current Verified Metrics
 

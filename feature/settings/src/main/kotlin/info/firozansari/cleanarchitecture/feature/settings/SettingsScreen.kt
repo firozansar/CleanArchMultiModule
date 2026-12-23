@@ -39,9 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import info.firozansari.cleanarchitecture.core.designsystem.theme.CleanArchTheme
 import info.firozansari.cleanarchitecture.core.model.ThemeMode
 
-/**
- * Stateful route composable connecting [SettingsViewModel] to [SettingsScreen].
- */
+/** Stateful route composable connecting [SettingsViewModel] to [SettingsScreen]. */
 @Composable
 fun SettingsRouteScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -62,9 +60,7 @@ fun SettingsRouteScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     )
 }
 
-/**
- * Stateless presentation composable for application settings.
- */
+/** Stateless presentation composable for application settings. */
 @Composable
 fun SettingsScreen(
     state: SettingsContract.State,
@@ -82,9 +78,7 @@ fun SettingsScreen(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -153,10 +147,7 @@ private fun AppearanceSection(selectedMode: ThemeMode, onSelectMode: (ThemeMode)
             Spacer(modifier = Modifier.height(8.dp))
             ThemeMode.entries.forEach { mode ->
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onSelectMode(mode) }
-                        .padding(vertical = 6.dp),
+                    modifier = Modifier.fillMaxWidth().clickable { onSelectMode(mode) }.padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(
@@ -182,9 +173,7 @@ private fun LayoutDensitySection(compactEnabled: Boolean, onToggleCompact: (Bool
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {

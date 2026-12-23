@@ -5,16 +5,14 @@ import info.firozansari.cleanarchitecture.core.model.ThemeMode
 import info.firozansari.cleanarchitecture.core.model.UserPreferences
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Domain boundary for persisted application preferences.
- */
-interface PreferencesRepository {
+/** Domain boundary for persisted application preferences. */
+public interface PreferencesRepository {
     /** Emits the latest [UserPreferences] whenever a setting changes. */
-    fun observePreferences(): Flow<UserPreferences>
+    public fun observePreferences(): Flow<UserPreferences>
 
     /** Persists the selected [themeMode]. */
-    suspend fun setThemeMode(themeMode: ThemeMode): AppResult<Unit>
+    public suspend fun setThemeMode(themeMode: ThemeMode): AppResult<Unit>
 
     /** Persists whether task cards should use compact spacing. */
-    suspend fun setCompactTaskCards(enabled: Boolean): AppResult<Unit>
+    public suspend fun setCompactTaskCards(enabled: Boolean): AppResult<Unit>
 }

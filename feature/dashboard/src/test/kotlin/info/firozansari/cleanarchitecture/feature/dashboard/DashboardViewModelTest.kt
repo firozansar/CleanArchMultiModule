@@ -16,16 +16,16 @@ import org.junit.Rule
 import org.junit.Test
 
 class DashboardViewModelTest {
-    @get:Rule
-    val mainDispatcherRule = MainDispatcherRule()
+    @get:Rule val mainDispatcherRule = MainDispatcherRule()
 
     private fun createViewModel(
         userRepo: FakeUserRepository = FakeUserRepository(TestFixtures.sampleUsers),
         taskRepo: FakeTaskRepository = FakeTaskRepository(TestFixtures.sampleTasks),
-    ): DashboardViewModel = DashboardViewModel(
-        observeDashboardSummary = ObserveDashboardSummaryUseCase(userRepo, taskRepo),
-        updateTaskStatus = UpdateTaskStatusUseCase(taskRepo, FakeTimeProvider()),
-    )
+    ): DashboardViewModel =
+        DashboardViewModel(
+            observeDashboardSummary = ObserveDashboardSummaryUseCase(userRepo, taskRepo),
+            updateTaskStatus = UpdateTaskStatusUseCase(taskRepo, FakeTimeProvider()),
+        )
 
     @Test
     fun `loads dashboard summary reactively`() = runTest {
@@ -52,9 +52,10 @@ class DashboardViewModelTest {
                     currentStatus = TaskStatus.TODO,
                 ),
             )
-            assertThat(awaitItem()).isEqualTo(
-                DashboardContract.Effect.ShowMessage("Moved to In Progress"),
-            )
+            assertThat(awaitItem())
+                .isEqualTo(
+                    DashboardContract.Effect.ShowMessage("Moved to In Progress"),
+                )
             cancelAndIgnoreRemainingEvents()
         }
 
@@ -74,9 +75,10 @@ class DashboardViewModelTest {
             assertThat(awaitItem()).isEqualTo(DashboardContract.Effect.NavigateToUsers)
 
             viewModel.onIntent(DashboardContract.Intent.UserClicked(TestFixtures.amina.id))
-            assertThat(awaitItem()).isEqualTo(
-                DashboardContract.Effect.NavigateToUserDetail(TestFixtures.amina.id),
-            )
+            assertThat(awaitItem())
+                .isEqualTo(
+                    DashboardContract.Effect.NavigateToUserDetail(TestFixtures.amina.id),
+                )
             cancelAndIgnoreRemainingEvents()
         }
     }

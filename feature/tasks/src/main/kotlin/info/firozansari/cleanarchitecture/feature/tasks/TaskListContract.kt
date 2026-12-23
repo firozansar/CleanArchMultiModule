@@ -9,9 +9,7 @@ import info.firozansari.cleanarchitecture.core.mvi.UiEffect
 import info.firozansari.cleanarchitecture.core.mvi.UiIntent
 import info.firozansari.cleanarchitecture.core.mvi.UiState
 
-/**
- * Editable form state for creating or updating a workspace [Task].
- */
+/** Editable form state for creating or updating a workspace [Task]. */
 data class TaskEditorState(
     val editingTaskId: Long = 0L,
     val title: String = "",
@@ -28,9 +26,7 @@ data class TaskEditorState(
         get() = editingTaskId != 0L
 }
 
-/**
- * MVI contract for the Tasks feature.
- */
+/** MVI contract for the Tasks feature. */
 object TaskListContract {
     /** Immutable state rendered by [TaskListScreen]. */
     data class State(

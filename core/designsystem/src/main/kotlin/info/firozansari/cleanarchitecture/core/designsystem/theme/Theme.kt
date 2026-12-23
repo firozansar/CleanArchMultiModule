@@ -12,41 +12,43 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import info.firozansari.cleanarchitecture.core.model.ThemeMode
 
-private val LightColorScheme = lightColorScheme(
-    primary = BrandTeal40,
-    onPrimary = Color.White,
-    primaryContainer = BrandTealContainerLight,
-    onPrimaryContainer = Color(0xFF002020),
-    secondary = SlateBlue40,
-    onSecondary = Color.White,
-    secondaryContainer = SlateBlueContainerLight,
-    onSecondaryContainer = Color(0xFF051F1F),
-    tertiary = IndigoAccent40,
-    onTertiary = Color.White,
-    tertiaryContainer = IndigoContainerLight,
-    onTertiaryContainer = Color(0xFF041C35),
-    background = SurfaceLight,
-    surface = SurfaceLight,
-    surfaceVariant = SurfaceContainerLight,
-)
+private val LightColorScheme =
+    lightColorScheme(
+        primary = BrandTeal40,
+        onPrimary = Color.White,
+        primaryContainer = BrandTealContainerLight,
+        onPrimaryContainer = Color(0xFF002020),
+        secondary = SlateBlue40,
+        onSecondary = Color.White,
+        secondaryContainer = SlateBlueContainerLight,
+        onSecondaryContainer = Color(0xFF051F1F),
+        tertiary = IndigoAccent40,
+        onTertiary = Color.White,
+        tertiaryContainer = IndigoContainerLight,
+        onTertiaryContainer = Color(0xFF041C35),
+        background = SurfaceLight,
+        surface = SurfaceLight,
+        surfaceVariant = SurfaceContainerLight,
+    )
 
-private val DarkColorScheme = darkColorScheme(
-    primary = BrandTeal80,
-    onPrimary = Color(0xFF003737),
-    primaryContainer = BrandTealContainerDark,
-    onPrimaryContainer = BrandTealContainerLight,
-    secondary = SlateBlue80,
-    onSecondary = Color(0xFF1C3535),
-    secondaryContainer = SlateBlueContainerDark,
-    onSecondaryContainer = SlateBlueContainerLight,
-    tertiary = IndigoAccent80,
-    onTertiary = Color(0xFF1C314B),
-    tertiaryContainer = IndigoContainerDark,
-    onTertiaryContainer = IndigoContainerLight,
-    background = SurfaceDark,
-    surface = SurfaceDark,
-    surfaceVariant = SurfaceContainerDark,
-)
+private val DarkColorScheme =
+    darkColorScheme(
+        primary = BrandTeal80,
+        onPrimary = Color(0xFF003737),
+        primaryContainer = BrandTealContainerDark,
+        onPrimaryContainer = BrandTealContainerLight,
+        secondary = SlateBlue80,
+        onSecondary = Color(0xFF1C3535),
+        secondaryContainer = SlateBlueContainerDark,
+        onSecondaryContainer = SlateBlueContainerLight,
+        tertiary = IndigoAccent80,
+        onTertiary = Color(0xFF1C314B),
+        tertiaryContainer = IndigoContainerDark,
+        onTertiaryContainer = IndigoContainerLight,
+        background = SurfaceDark,
+        surface = SurfaceDark,
+        surfaceVariant = SurfaceContainerDark,
+    )
 
 /**
  * Root Material 3 theme for the application.
@@ -59,20 +61,22 @@ fun CleanArchTheme(
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val darkTheme = when (themeMode) {
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-    }
-
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    val darkTheme =
+        when (themeMode) {
+            ThemeMode.SYSTEM -> isSystemInDarkTheme()
+            ThemeMode.LIGHT -> false
+            ThemeMode.DARK -> true
         }
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
+
+    val colorScheme =
+        when {
+            dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                val context = LocalContext.current
+                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            }
+            darkTheme -> DarkColorScheme
+            else -> LightColorScheme
+        }
 
     MaterialTheme(
         colorScheme = colorScheme,

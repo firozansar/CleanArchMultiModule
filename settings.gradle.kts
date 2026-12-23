@@ -32,6 +32,7 @@ rootProject.name = "CleanArchMultiModule"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":app")
+include(":lint-checks")
 
 // Core infrastructure & domain modules
 include(":core:common")

@@ -11,14 +11,15 @@ import info.firozansari.cleanarchitecture.core.database.entity.UserEntity
 /**
  * Primary Room database serving as the offline-first single source of truth.
  *
- * Schema JSON files are exported to `core/database/schemas/` via the Room Gradle plugin
- * to support verified schema migrations.
+ * Schema JSON files are exported to `core/database/schemas/` via the Room Gradle plugin to support verified schema
+ * migrations.
  */
 @Database(
-    entities = [
-        UserEntity::class,
-        TaskEntity::class,
-    ],
+    entities =
+        [
+            UserEntity::class,
+            TaskEntity::class,
+        ],
     version = 1,
     exportSchema = true,
 )

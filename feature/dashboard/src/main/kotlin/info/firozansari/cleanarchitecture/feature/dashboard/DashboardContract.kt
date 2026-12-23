@@ -6,9 +6,7 @@ import info.firozansari.cleanarchitecture.core.mvi.UiEffect
 import info.firozansari.cleanarchitecture.core.mvi.UiIntent
 import info.firozansari.cleanarchitecture.core.mvi.UiState
 
-/**
- * MVI contract for the workspace Dashboard feature.
- */
+/** MVI contract for the workspace Dashboard feature. */
 object DashboardContract {
     /** Immutable state rendered by [DashboardScreen]. */
     data class State(

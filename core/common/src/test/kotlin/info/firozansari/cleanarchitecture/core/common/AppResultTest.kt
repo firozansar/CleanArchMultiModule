@@ -10,9 +10,7 @@ class AppResultTest {
     fun `map and flatMap transform Success values`() {
         val result: AppResult<Int> = AppResult.Success(10)
 
-        val mapped = result
-            .map { it * 2 }
-            .flatMap { AppResult.Success("value=$it") }
+        val mapped = result.map { it * 2 }.flatMap { AppResult.Success("value=$it") }
 
         assertThat(mapped).isEqualTo(AppResult.Success("value=20"))
         assertThat(mapped.getOrNull()).isEqualTo("value=20")
@@ -25,15 +23,16 @@ class AppResultTest {
         val result: AppResult<Int> = AppResult.Failure(error)
         var invoked = false
 
-        val mapped = result
-            .map {
-                invoked = true
-                it * 2
-            }
-            .flatMap {
-                invoked = true
-                AppResult.Success(it.toString())
-            }
+        val mapped =
+            result
+                .map {
+                    invoked = true
+                    it * 2
+                }
+                .flatMap {
+                    invoked = true
+                    AppResult.Success(it.toString())
+                }
 
         assertThat(invoked).isFalse()
         assertThat(mapped).isEqualTo(AppResult.Failure(error))
@@ -46,17 +45,13 @@ class AppResultTest {
         var successValue: String? = null
         var failureError: AppError? = null
 
-        AppResult.Success("ok")
-            .onSuccess { successValue = it }
-            .onFailure { failureError = it }
+        AppResult.Success("ok").onSuccess { successValue = it }.onFailure { failureError = it }
 
         assertThat(successValue).isEqualTo("ok")
         assertThat(failureError).isNull()
 
         val notFound = AppError.NotFound("User", 42L)
-        AppResult.Failure(notFound)
-            .onSuccess { successValue = "unexpected" }
-            .onFailure { failureError = it }
+        AppResult.Failure(notFound).onSuccess { successValue = "unexpected" }.onFailure { failureError = it }
 
         assertThat(successValue).isEqualTo("ok")
         assertThat(failureError).isEqualTo(notFound)
@@ -65,9 +60,10 @@ class AppResultTest {
 
     @Test
     fun `runAppCatching converts standard exceptions into Failure`() {
-        val result = runAppCatching<Int> {
-            error("boom")
-        }
+        val result =
+            runAppCatching<Int> {
+                error("boom")
+            }
 
         assertThat(result).isInstanceOf(AppResult.Failure::class.java)
         assertThat(result.errorOrNull()?.message).isEqualTo("boom")

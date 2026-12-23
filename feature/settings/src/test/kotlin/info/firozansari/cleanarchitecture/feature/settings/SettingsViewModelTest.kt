@@ -17,18 +17,18 @@ import org.junit.Rule
 import org.junit.Test
 
 class SettingsViewModelTest {
-    @get:Rule
-    val mainDispatcherRule = MainDispatcherRule()
+    @get:Rule val mainDispatcherRule = MainDispatcherRule()
 
     private fun createViewModel(
         prefsRepo: FakePreferencesRepository = FakePreferencesRepository(),
         userRepo: FakeUserRepository = FakeUserRepository(),
-    ): SettingsViewModel = SettingsViewModel(
-        observeUserPreferences = ObserveUserPreferencesUseCase(prefsRepo),
-        updateThemeMode = UpdateThemeModeUseCase(prefsRepo),
-        updateCompactMode = UpdateCompactModeUseCase(prefsRepo),
-        resetSampleData = ResetSampleDataUseCase(userRepo),
-    )
+    ): SettingsViewModel =
+        SettingsViewModel(
+            observeUserPreferences = ObserveUserPreferencesUseCase(prefsRepo),
+            updateThemeMode = UpdateThemeModeUseCase(prefsRepo),
+            updateCompactMode = UpdateCompactModeUseCase(prefsRepo),
+            resetSampleData = ResetSampleDataUseCase(userRepo),
+        )
 
     @Test
     fun `selecting theme mode and compact layout updates state reactively`() = runTest {
@@ -54,9 +54,10 @@ class SettingsViewModelTest {
 
         viewModel.effects.test {
             viewModel.onIntent(SettingsContract.Intent.ConfirmResetSampleData)
-            assertThat(awaitItem()).isEqualTo(
-                SettingsContract.Effect.ShowMessage("Sample workspace data restored."),
-            )
+            assertThat(awaitItem())
+                .isEqualTo(
+                    SettingsContract.Effect.ShowMessage("Sample workspace data restored."),
+                )
             cancelAndIgnoreRemainingEvents()
         }
 
@@ -66,9 +67,10 @@ class SettingsViewModelTest {
 
     @Test
     fun `storage failure during reset emits error message`() = runTest {
-        val userRepo = FakeUserRepository().apply {
-            forcedError = AppError.Storage("Disk full")
-        }
+        val userRepo =
+            FakeUserRepository().apply {
+                forcedError = AppError.Storage("Disk full")
+            }
         val viewModel = createViewModel(userRepo = userRepo)
         advanceUntilIdle()
 

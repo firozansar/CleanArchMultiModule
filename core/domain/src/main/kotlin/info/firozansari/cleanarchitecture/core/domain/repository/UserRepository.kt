@@ -4,25 +4,23 @@ import info.firozansari.cleanarchitecture.core.common.AppResult
 import info.firozansari.cleanarchitecture.core.model.User
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Domain boundary for reading and mutating workspace team members.
- */
-interface UserRepository {
+/** Domain boundary for reading and mutating workspace team members. */
+public interface UserRepository {
     /** Emits the complete list of team members whenever local persistence changes. */
-    fun observeUsers(): Flow<List<User>>
+    public fun observeUsers(): Flow<List<User>>
 
     /** Emits a single team member by [userId], or `null` if none exists. */
-    fun observeUserById(userId: Long): Flow<User?>
+    public fun observeUserById(userId: Long): Flow<User?>
 
     /** Inserts a new [user] or updates an existing one, returning the persisted identifier. */
-    suspend fun upsertUser(user: User): AppResult<Long>
+    public suspend fun upsertUser(user: User): AppResult<Long>
 
     /** Updates the favorite flag for the user identified by [userId]. */
-    suspend fun setFavorite(userId: Long, isFavorite: Boolean): AppResult<Unit>
+    public suspend fun setFavorite(userId: Long, isFavorite: Boolean): AppResult<Unit>
 
     /** Deletes the user identified by [userId]. Assigned tasks remain unassigned. */
-    suspend fun deleteUser(userId: Long): AppResult<Unit>
+    public suspend fun deleteUser(userId: Long): AppResult<Unit>
 
     /** Clears local tables and repopulates realistic sample data for demonstration. */
-    suspend fun resetSampleData(): AppResult<Unit>
+    public suspend fun resetSampleData(): AppResult<Unit>
 }

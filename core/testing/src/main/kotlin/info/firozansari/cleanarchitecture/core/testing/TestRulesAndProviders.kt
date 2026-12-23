@@ -11,9 +11,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
-/**
- * JUnit4 rule installing a [TestDispatcher] as [Dispatchers.Main] for deterministic ViewModel tests.
- */
+/** JUnit4 rule installing a [TestDispatcher] as [Dispatchers.Main] for deterministic ViewModel tests. */
 class MainDispatcherRule(val testDispatcher: TestDispatcher = StandardTestDispatcher()) : TestWatcher() {
     override fun starting(description: Description) {
         Dispatchers.setMain(testDispatcher)
@@ -24,9 +22,7 @@ class MainDispatcherRule(val testDispatcher: TestDispatcher = StandardTestDispat
     }
 }
 
-/**
- * Deterministic [DispatcherProvider] routing all dispatchers to a single [TestDispatcher].
- */
+/** Deterministic [DispatcherProvider] routing all dispatchers to a single [TestDispatcher]. */
 class TestDispatcherProvider(private val testDispatcher: TestDispatcher = StandardTestDispatcher()) :
     DispatcherProvider {
     override val io: CoroutineDispatcher = testDispatcher
@@ -34,9 +30,7 @@ class TestDispatcherProvider(private val testDispatcher: TestDispatcher = Standa
     override val main: CoroutineDispatcher = testDispatcher
 }
 
-/**
- * Controllable [TimeProvider] for deterministic timestamp assertions in unit tests.
- */
+/** Controllable [TimeProvider] for deterministic timestamp assertions in unit tests. */
 class FakeTimeProvider(var currentTimeMillis: Long = DEFAULT_TIMESTAMP) : TimeProvider {
     override fun nowEpochMillis(): Long = currentTimeMillis
 

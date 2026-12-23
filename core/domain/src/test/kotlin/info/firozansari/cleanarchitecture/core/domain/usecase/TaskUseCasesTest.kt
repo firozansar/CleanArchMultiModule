@@ -23,21 +23,25 @@ class TaskUseCasesTest {
         val useCase = ObserveTasksUseCase(taskRepo, userRepo)
 
         val all = useCase().first()
-        assertThat(all.map { it.task.id }).containsExactly(
-            TestFixtures.highPriorityTodo.id,
-            TestFixtures.inProgressMedium.id,
-            TestFixtures.doneLow.id,
-        ).inOrder()
+        assertThat(all.map { it.task.id })
+            .containsExactly(
+                TestFixtures.highPriorityTodo.id,
+                TestFixtures.inProgressMedium.id,
+                TestFixtures.doneLow.id,
+            )
+            .inOrder()
         assertThat(all.first().assignee).isEqualTo(TestFixtures.amina)
 
-        val filtered = useCase(
-            TaskFilter(
-                query = "contrast",
-                status = TaskStatus.IN_PROGRESS,
-                priority = TaskPriority.MEDIUM,
-                assigneeId = TestFixtures.marcus.id,
-            ),
-        ).first()
+        val filtered =
+            useCase(
+                    TaskFilter(
+                        query = "contrast",
+                        status = TaskStatus.IN_PROGRESS,
+                        priority = TaskPriority.MEDIUM,
+                        assigneeId = TestFixtures.marcus.id,
+                    ),
+                )
+                .first()
         assertThat(filtered).hasSize(1)
         assertThat(filtered.single().task).isEqualTo(TestFixtures.inProgressMedium)
     }
@@ -51,12 +55,13 @@ class TaskUseCasesTest {
         val invalid = useCase(Task(title = "Hi"))
         assertThat(invalid.errorOrNull()).isInstanceOf(AppError.Validation::class.java)
 
-        val valid = useCase(
-            Task(
-                title = "  Add Kover checks  ",
-                description = "  Enforce 70% threshold  ",
-            ),
-        )
+        val valid =
+            useCase(
+                Task(
+                    title = "  Add Kover checks  ",
+                    description = "  Enforce 70% threshold  ",
+                ),
+            )
         assertThat(valid).isInstanceOf(AppResult.Success::class.java)
         val persisted = taskRepo.observeTasks().first().single()
         assertThat(persisted.title).isEqualTo("Add Kover checks")

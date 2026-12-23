@@ -48,9 +48,7 @@ import info.firozansari.cleanarchitecture.core.designsystem.component.UserAvatar
 import info.firozansari.cleanarchitecture.core.model.Task
 import info.firozansari.cleanarchitecture.core.model.UserDetail
 
-/**
- * Stateful route composable connecting [UserDetailViewModel] to [UserDetailScreen].
- */
+/** Stateful route composable connecting [UserDetailViewModel] to [UserDetailScreen]. */
 @Composable
 fun UserDetailRouteScreen(onNavigateBack: () -> Unit, viewModel: UserDetailViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -72,9 +70,7 @@ fun UserDetailRouteScreen(onNavigateBack: () -> Unit, viewModel: UserDetailViewM
     )
 }
 
-/**
- * Stateless User Detail screen composable.
- */
+/** Stateless User Detail screen composable. */
 @Composable
 fun UserDetailScreen(
     state: UserDetailContract.State,
@@ -118,25 +114,28 @@ fun UserDetailScreen(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         when {
-            state.isLoading -> LoadingStateView(
-                message = "Loading member details...",
-                modifier = Modifier.padding(innerPadding),
-            )
+            state.isLoading ->
+                LoadingStateView(
+                    message = "Loading member details...",
+                    modifier = Modifier.padding(innerPadding),
+                )
 
-            state.notFound || state.detail == null -> EmptyStateView(
-                icon = Icons.Default.TaskAlt,
-                title = "Member not found",
-                description = "This team member may have been removed.",
-                actionLabel = "Go Back",
-                onActionClick = { onIntent(UserDetailContract.Intent.BackClicked) },
-                modifier = Modifier.padding(innerPadding),
-            )
+            state.notFound || state.detail == null ->
+                EmptyStateView(
+                    icon = Icons.Default.TaskAlt,
+                    title = "Member not found",
+                    description = "This team member may have been removed.",
+                    actionLabel = "Go Back",
+                    onActionClick = { onIntent(UserDetailContract.Intent.BackClicked) },
+                    modifier = Modifier.padding(innerPadding),
+                )
 
-            else -> UserDetailContent(
-                detail = state.detail,
-                onIntent = onIntent,
-                modifier = Modifier.padding(innerPadding),
-            )
+            else ->
+                UserDetailContent(
+                    detail = state.detail,
+                    onIntent = onIntent,
+                    modifier = Modifier.padding(innerPadding),
+                )
         }
     }
 
@@ -256,9 +255,7 @@ private fun AssignedTaskCard(task: Task, onCycleStatus: () -> Unit) {
         shape = RoundedCornerShape(14.dp),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
